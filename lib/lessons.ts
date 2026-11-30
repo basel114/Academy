@@ -71,5 +71,15 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
         { id: "5.4", title: "Use AI media safely and fairly", title_ar: "استخدم وسائط الذكاء الاصطناعي بأمان وإنصاف", thumbnail: `${ai}/5-4.jpg` },
       ],
     },
+    {
+      title: "Module 6: Automation and daily habits",
+      title_ar: "الوحدة 6: الأتمتة والعادات اليومية",
+      lessons: [
+        { id: "6.1", title: "Build your personal prompt library", title_ar: "ابنِ مكتبة أوامرك الشخصية", thumbnail: `${ai}/6-1.jpg` },
+        { id: "6.2", title: "Automate repetitive tasks", title_ar: "أتمتة المهام المتكررة", thumbnail: `${ai}/6-2.jpg` },
+        { id: "6.3", title: "Set up a custom AI assistant", title_ar: "جهّز مساعد ذكاء اصطناعي مخصص", thumbnail: `${ai}/6-3.jpg` },
+        { id: "6.4", title: "Your 30-day AI habit plan", title_ar: "خطتك لعادة الذكاء الاصطناعي في 30 يومًا", thumbnail: `${ai}/6-4.jpg` },
+      ],
+    },
   ],
 };
