@@ -2,7 +2,7 @@ export type Lesson = {
   id: string;
   title: string;
   title_ar: string;
-  thumbnail: string;
+  thumbnail?: string;
   free?: { slides: string; worksheet: string };
 };
 
@@ -79,6 +79,172 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
         { id: "6.2", title: "Automate repetitive tasks", title_ar: "أتمتة المهام المتكررة", thumbnail: `${ai}/6-2.jpg` },
         { id: "6.3", title: "Set up a custom AI assistant", title_ar: "جهّز مساعد ذكاء اصطناعي مخصص", thumbnail: `${ai}/6-3.jpg` },
         { id: "6.4", title: "Your 30-day AI habit plan", title_ar: "خطتك لعادة الذكاء الاصطناعي في 30 يومًا", thumbnail: `${ai}/6-4.jpg` },
+      ],
+    },
+  ],
+  "prompt-design": [
+    {
+      title: "Module 1: Task framing",
+      title_ar: "الوحدة 1: صياغة المهمة",
+      lessons: [
+        { id: "1.1", title: "What makes a prompt work", title_ar: "ما الذي يجعل الأمر فعّالًا" },
+        { id: "1.2", title: "Define the goal and the audience", title_ar: "حدّد الهدف والجمهور" },
+        { id: "1.3", title: "Give the AI a role and constraints", title_ar: "أعطِ الذكاء الاصطناعي دورًا وقيودًا" },
+        { id: "1.4", title: "Break big tasks into steps", title_ar: "قسّم المهام الكبيرة إلى خطوات" },
+      ],
+    },
+    {
+      title: "Module 2: Examples and context",
+      title_ar: "الوحدة 2: الأمثلة والسياق",
+      lessons: [
+        { id: "2.1", title: "Show, don't tell: few-shot examples", title_ar: "اعرض ولا تشرح: الأمثلة القليلة" },
+        { id: "2.2", title: "Add the right context", title_ar: "أضف السياق المناسب" },
+        { id: "2.3", title: "Work with reference text safely", title_ar: "استخدم النصوص المرجعية بأمان" },
+        { id: "2.4", title: "Set tone and style with samples", title_ar: "حدّد النبرة والأسلوب بالنماذج" },
+      ],
+    },
+    {
+      title: "Module 3: Structured outputs",
+      title_ar: "الوحدة 3: المخرجات المنظّمة",
+      lessons: [
+        { id: "3.1", title: "Ask for tables and lists", title_ar: "اطلب جداول وقوائم" },
+        { id: "3.2", title: "Get clean JSON and CSV", title_ar: "احصل على JSON وCSV نظيفة" },
+        { id: "3.3", title: "Templates with placeholders", title_ar: "قوالب بخانات قابلة للتغيير" },
+        { id: "3.4", title: "Checklists and step-by-step formats", title_ar: "قوائم المراجعة والخطوات المتسلسلة" },
+      ],
+    },
+    {
+      title: "Module 4: Evaluation and iteration",
+      title_ar: "الوحدة 4: التقييم والتحسين",
+      lessons: [
+        { id: "4.1", title: "Define what a good answer looks like", title_ar: "حدّد شكل الإجابة الجيدة" },
+        { id: "4.2", title: "Test a prompt on several inputs", title_ar: "اختبر الأمر على مدخلات مختلفة" },
+        { id: "4.3", title: "Fix common prompt failures", title_ar: "أصلح الأخطاء الشائعة في الأوامر" },
+        { id: "4.4", title: "Compare versions side by side", title_ar: "قارن النسخ جنبًا إلى جنب" },
+      ],
+    },
+    {
+      title: "Module 5: Final project",
+      title_ar: "الوحدة 5: المشروع النهائي",
+      lessons: [
+        { id: "5.1", title: "Plan your 15-prompt library", title_ar: "خطّط لمكتبة من 15 أمرًا" },
+        { id: "5.2", title: "Write and test your prompts", title_ar: "اكتب أوامرك واختبرها" },
+        { id: "5.3", title: "Document each prompt", title_ar: "وثّق كل أمر" },
+        { id: "5.4", title: "Share and maintain your library", title_ar: "شارك مكتبتك وحافظ عليها" },
+      ],
+    },
+  ],
+  "python-foundations": [
+    {
+      title: "Module 1: Variables and types",
+      title_ar: "الوحدة 1: المتغيرات والأنواع",
+      lessons: [
+        { id: "1.1", title: "Install Python and run your first script", title_ar: "ثبّت بايثون وشغّل أول سكربت" },
+        { id: "1.2", title: "Variables and naming", title_ar: "المتغيرات وتسميتها" },
+        { id: "1.3", title: "Numbers, strings and booleans", title_ar: "الأرقام والنصوص والقيم المنطقية" },
+        { id: "1.4", title: "Input, output and f-strings", title_ar: "الإدخال والإخراج وf-strings" },
+      ],
+    },
+    {
+      title: "Module 2: Loops and conditions",
+      title_ar: "الوحدة 2: الحلقات والشروط",
+      lessons: [
+        { id: "2.1", title: "if, elif and else", title_ar: "الشروط if وelif وelse" },
+        { id: "2.2", title: "Lists and for loops", title_ar: "القوائم وحلقة for" },
+        { id: "2.3", title: "while loops and break", title_ar: "حلقة while والأمر break" },
+        { id: "2.4", title: "Mini-project: a number guessing game", title_ar: "مشروع صغير: لعبة تخمين الرقم" },
+      ],
+    },
+    {
+      title: "Module 3: Functions",
+      title_ar: "الوحدة 3: الدوال",
+      lessons: [
+        { id: "3.1", title: "Define and call functions", title_ar: "عرّف الدوال واستدعها" },
+        { id: "3.2", title: "Parameters and return values", title_ar: "المعاملات والقيم المرجعة" },
+        { id: "3.3", title: "Dictionaries for structured data", title_ar: "القواميس للبيانات المنظّمة" },
+        { id: "3.4", title: "Organize code into modules", title_ar: "نظّم الكود في وحدات" },
+      ],
+    },
+    {
+      title: "Module 4: Working with files",
+      title_ar: "الوحدة 4: التعامل مع الملفات",
+      lessons: [
+        { id: "4.1", title: "Read and write text files", title_ar: "اقرأ الملفات النصية واكتبها" },
+        { id: "4.2", title: "Work with CSV files", title_ar: "تعامل مع ملفات CSV" },
+        { id: "4.3", title: "Paths and folders with pathlib", title_ar: "المسارات والمجلدات باستخدام pathlib" },
+        { id: "4.4", title: "Handle errors with try and except", title_ar: "تعامل مع الأخطاء بـ try وexcept" },
+      ],
+    },
+    {
+      title: "Module 5: Calling a public API",
+      title_ar: "الوحدة 5: استخدام واجهة API عامة",
+      lessons: [
+        { id: "5.1", title: "What an API is", title_ar: "ما هي واجهة API" },
+        { id: "5.2", title: "Make requests with the requests library", title_ar: "أرسل الطلبات بمكتبة requests" },
+        { id: "5.3", title: "Read JSON responses", title_ar: "اقرأ ردود JSON" },
+        { id: "5.4", title: "Mini-project: a weather report script", title_ar: "مشروع صغير: سكربت لتقرير الطقس" },
+      ],
+    },
+    {
+      title: "Module 6: Final project",
+      title_ar: "الوحدة 6: المشروع النهائي",
+      lessons: [
+        { id: "6.1", title: "Plan the file organizer", title_ar: "خطّط لمنظّم الملفات" },
+        { id: "6.2", title: "Sort files by type into folders", title_ar: "رتّب الملفات حسب نوعها في مجلدات" },
+        { id: "6.3", title: "Add logging and a dry-run mode", title_ar: "أضف السجلات ووضع التجربة" },
+        { id: "6.4", title: "Test and run your script", title_ar: "اختبر السكربت وشغّله" },
+      ],
+    },
+  ],
+  "typescript-workshop": [
+    {
+      title: "Module 1: Type narrowing",
+      title_ar: "الوحدة 1: تضييق الأنواع",
+      lessons: [
+        { id: "1.1", title: "Set up a TypeScript project", title_ar: "جهّز مشروع تايب سكريبت" },
+        { id: "1.2", title: "Basic types and inference", title_ar: "الأنواع الأساسية والاستنتاج" },
+        { id: "1.3", title: "Union types and narrowing", title_ar: "أنواع الاتحاد وتضييقها" },
+        { id: "1.4", title: "Type guards and unknown", title_ar: "حراس الأنواع والنوع unknown" },
+      ],
+    },
+    {
+      title: "Module 2: Interfaces",
+      title_ar: "الوحدة 2: الواجهات",
+      lessons: [
+        { id: "2.1", title: "Describe objects with interfaces", title_ar: "صف الكائنات بالواجهات" },
+        { id: "2.2", title: "Optional and readonly properties", title_ar: "الخصائص الاختيارية وللقراءة فقط" },
+        { id: "2.3", title: "Extend and combine types", title_ar: "وسّع الأنواع وادمجها" },
+        { id: "2.4", title: "Type aliases vs interfaces", title_ar: "الأسماء المستعارة للأنواع أم الواجهات" },
+      ],
+    },
+    {
+      title: "Module 3: Generics",
+      title_ar: "الوحدة 3: الأنواع العامة",
+      lessons: [
+        { id: "3.1", title: "Why generics", title_ar: "لماذا الأنواع العامة" },
+        { id: "3.2", title: "Generic functions", title_ar: "الدوال العامة" },
+        { id: "3.3", title: "Generic types and constraints", title_ar: "الأنواع العامة وقيودها" },
+        { id: "3.4", title: "Built-in utility types", title_ar: "أنواع المساعدة المدمجة" },
+      ],
+    },
+    {
+      title: "Module 4: Typing an API client",
+      title_ar: "الوحدة 4: كتابة عميل API بأنواع",
+      lessons: [
+        { id: "4.1", title: "Type API responses", title_ar: "حدّد أنواع ردود الـAPI" },
+        { id: "4.2", title: "A typed fetch wrapper", title_ar: "غلاف fetch بأنواع محددة" },
+        { id: "4.3", title: "Validate data at runtime", title_ar: "تحقّق من البيانات أثناء التشغيل" },
+        { id: "4.4", title: "Handle errors with typed results", title_ar: "تعامل مع الأخطاء بنتائج محددة الأنواع" },
+      ],
+    },
+    {
+      title: "Module 5: Final project",
+      title_ar: "الوحدة 5: المشروع النهائي",
+      lessons: [
+        { id: "5.1", title: "Plan the to-do app", title_ar: "خطّط لتطبيق المهام" },
+        { id: "5.2", title: "Build the typed data model", title_ar: "ابنِ نموذج البيانات بأنواع" },
+        { id: "5.3", title: "Connect the UI with DOM types", title_ar: "اربط الواجهة بأنواع DOM" },
+        { id: "5.4", title: "Save data and ship the app", title_ar: "احفظ البيانات وانشر التطبيق" },
       ],
     },
   ],

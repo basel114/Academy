@@ -37,7 +37,7 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
           {modules.map(module => <section className="lesson-module" key={module.title}>
             <h3>{ar ? module.title_ar : module.title}</h3>
             <ul className="lesson-grid">{module.lessons.map(lesson => <li className="lesson" key={lesson.id}>
-              <Image src={lesson.thumbnail} alt="" width={480} height={270} unoptimized/>
+              <Image src={lesson.thumbnail ?? course.cover_image} alt="" width={480} height={270} unoptimized/>
               <div className="lesson-body">
                 <p className="lesson-number">{lesson.id}</p>
                 <h4>{ar ? lesson.title_ar : lesson.title}</h4>
