@@ -98,10 +98,10 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
       title: "Module 2: Examples and context",
       title_ar: "الوحدة 2: الأمثلة والسياق",
       lessons: [
-        { id: "2.1", title: "Show, don't tell: few-shot examples", title_ar: "اعرض ولا تشرح: الأمثلة القليلة" },
-        { id: "2.2", title: "Add the right context", title_ar: "أضف السياق المناسب" },
-        { id: "2.3", title: "Work with reference text safely", title_ar: "استخدم النصوص المرجعية بأمان" },
-        { id: "2.4", title: "Set tone and style with samples", title_ar: "حدّد النبرة والأسلوب بالنماذج" },
+        { id: "2.1", title: "Show, don't tell: few-shot examples", title_ar: "اعرض ولا تشرح: الأمثلة القليلة", thumbnail: `${pd}/2-1.jpg` },
+        { id: "2.2", title: "Add the right context", title_ar: "أضف السياق المناسب", thumbnail: `${pd}/2-2.jpg` },
+        { id: "2.3", title: "Work with reference text safely", title_ar: "استخدم النصوص المرجعية بأمان", thumbnail: `${pd}/2-3.jpg` },
+        { id: "2.4", title: "Set tone and style with samples", title_ar: "حدّد النبرة والأسلوب بالنماذج", thumbnail: `${pd}/2-4.jpg` },
       ],
     },
     {
