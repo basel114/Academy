@@ -108,10 +108,10 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
       title: "Module 3: Structured outputs",
       title_ar: "الوحدة 3: المخرجات المنظّمة",
       lessons: [
-        { id: "3.1", title: "Ask for tables and lists", title_ar: "اطلب جداول وقوائم" },
-        { id: "3.2", title: "Get clean JSON and CSV", title_ar: "احصل على JSON وCSV نظيفة" },
-        { id: "3.3", title: "Templates with placeholders", title_ar: "قوالب بخانات قابلة للتغيير" },
-        { id: "3.4", title: "Checklists and step-by-step formats", title_ar: "قوائم المراجعة والخطوات المتسلسلة" },
+        { id: "3.1", title: "Ask for tables and lists", title_ar: "اطلب جداول وقوائم", thumbnail: `${pd}/3-1.jpg` },
+        { id: "3.2", title: "Get clean JSON and CSV", title_ar: "احصل على JSON وCSV نظيفة", thumbnail: `${pd}/3-2.jpg` },
+        { id: "3.3", title: "Templates with placeholders", title_ar: "قوالب بخانات قابلة للتغيير", thumbnail: `${pd}/3-3.jpg` },
+        { id: "3.4", title: "Checklists and step-by-step formats", title_ar: "قوائم المراجعة والخطوات المتسلسلة", thumbnail: `${pd}/3-4.jpg` },
       ],
     },
     {
