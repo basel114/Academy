@@ -88,7 +88,16 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
       title: "Module 1: Task framing",
       title_ar: "الوحدة 1: صياغة المهمة",
       lessons: [
-        { id: "1.1", title: "What makes a prompt work", title_ar: "ما الذي يجعل الأمر فعّالًا", thumbnail: `${pd}/1-1.jpg` },
+        {
+          id: "1.1",
+          title: "What makes a prompt work",
+          title_ar: "ما الذي يجعل الأمر فعّالًا",
+          thumbnail: `${pd}/1-1.jpg`,
+          free: {
+            slides: "/free/prompt-design/lesson-1-1-slides.pdf",
+            worksheet: "/free/prompt-design/lesson-1-1-worksheet.pdf",
+          },
+        },
         { id: "1.2", title: "Define the goal and the audience", title_ar: "حدّد الهدف والجمهور", thumbnail: `${pd}/1-2.jpg` },
         { id: "1.3", title: "Give the AI a role and constraints", title_ar: "أعطِ الذكاء الاصطناعي دورًا وقيودًا", thumbnail: `${pd}/1-3.jpg` },
         { id: "1.4", title: "Break big tasks into steps", title_ar: "قسّم المهام الكبيرة إلى خطوات", thumbnail: `${pd}/1-4.jpg` },
