@@ -181,10 +181,10 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
       title: "Module 4: Working with files",
       title_ar: "الوحدة 4: التعامل مع الملفات",
       lessons: [
-        { id: "4.1", title: "Read and write text files", title_ar: "اقرأ الملفات النصية واكتبها" },
-        { id: "4.2", title: "Work with CSV files", title_ar: "تعامل مع ملفات CSV" },
-        { id: "4.3", title: "Paths and folders with pathlib", title_ar: "المسارات والمجلدات باستخدام pathlib" },
-        { id: "4.4", title: "Handle errors with try and except", title_ar: "تعامل مع الأخطاء بـ try وexcept" },
+        { id: "4.1", title: "Read and write text files", title_ar: "اقرأ الملفات النصية واكتبها", thumbnail: `${py}/4-1.jpg` },
+        { id: "4.2", title: "Work with CSV files", title_ar: "تعامل مع ملفات CSV", thumbnail: `${py}/4-2.jpg` },
+        { id: "4.3", title: "Paths and folders with pathlib", title_ar: "المسارات والمجلدات باستخدام pathlib", thumbnail: `${py}/4-3.jpg` },
+        { id: "4.4", title: "Handle errors with try and except", title_ar: "تعامل مع الأخطاء بـ try وexcept", thumbnail: `${py}/4-4.jpg` },
       ],
     },
     {
@@ -246,7 +246,7 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
         { id: "4.1", title: "Type API responses", title_ar: "حدّد أنواع ردود الـAPI" },
         { id: "4.2", title: "A typed fetch wrapper", title_ar: "غلاف fetch بأنواع محددة" },
         { id: "4.3", title: "Validate data at runtime", title_ar: "تحقّق من البيانات أثناء التشغيل" },
-        { id: "4.4", title: "Handle errors with typed results", title_ar: "تعامل مع الأخطاء بنتائج محددة الأنواع" },
+        { id: "4.4", title: "Handle errors with typed results", title_ar: "تعامل مع الأخطاء بنتائج محددة الأنواع", thumbnail: `${py}/4-4.jpg` },
       ],
     },
     {
