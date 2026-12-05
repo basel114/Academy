@@ -171,10 +171,10 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
       title: "Module 3: Functions",
       title_ar: "الوحدة 3: الدوال",
       lessons: [
-        { id: "3.1", title: "Define and call functions", title_ar: "عرّف الدوال واستدعها" },
-        { id: "3.2", title: "Parameters and return values", title_ar: "المعاملات والقيم المرجعة" },
-        { id: "3.3", title: "Dictionaries for structured data", title_ar: "القواميس للبيانات المنظّمة" },
-        { id: "3.4", title: "Organize code into modules", title_ar: "نظّم الكود في وحدات" },
+        { id: "3.1", title: "Define and call functions", title_ar: "عرّف الدوال واستدعها", thumbnail: `${py}/3-1.jpg` },
+        { id: "3.2", title: "Parameters and return values", title_ar: "المعاملات والقيم المرجعة", thumbnail: `${py}/3-2.jpg` },
+        { id: "3.3", title: "Dictionaries for structured data", title_ar: "القواميس للبيانات المنظّمة", thumbnail: `${py}/3-3.jpg` },
+        { id: "3.4", title: "Organize code into modules", title_ar: "نظّم الكود في وحدات", thumbnail: `${py}/3-4.jpg` },
       ],
     },
     {
