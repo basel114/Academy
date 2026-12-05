@@ -246,7 +246,7 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
         { id: "4.1", title: "Type API responses", title_ar: "حدّد أنواع ردود الـAPI" },
         { id: "4.2", title: "A typed fetch wrapper", title_ar: "غلاف fetch بأنواع محددة" },
         { id: "4.3", title: "Validate data at runtime", title_ar: "تحقّق من البيانات أثناء التشغيل" },
-        { id: "4.4", title: "Handle errors with typed results", title_ar: "تعامل مع الأخطاء بنتائج محددة الأنواع", thumbnail: `${py}/4-4.jpg` },
+        { id: "4.4", title: "Handle errors with typed results", title_ar: "تعامل مع الأخطاء بنتائج محددة الأنواع" },
       ],
     },
     {
