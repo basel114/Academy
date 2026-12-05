@@ -191,10 +191,10 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
       title: "Module 5: Calling a public API",
       title_ar: "الوحدة 5: استخدام واجهة API عامة",
       lessons: [
-        { id: "5.1", title: "What an API is", title_ar: "ما هي واجهة API" },
-        { id: "5.2", title: "Make requests with the requests library", title_ar: "أرسل الطلبات بمكتبة requests" },
-        { id: "5.3", title: "Read JSON responses", title_ar: "اقرأ ردود JSON" },
-        { id: "5.4", title: "Mini-project: a weather report script", title_ar: "مشروع صغير: سكربت لتقرير الطقس" },
+        { id: "5.1", title: "What an API is", title_ar: "ما هي واجهة API", thumbnail: `${py}/5-1.jpg` },
+        { id: "5.2", title: "Make requests with the requests library", title_ar: "أرسل الطلبات بمكتبة requests", thumbnail: `${py}/5-2.jpg` },
+        { id: "5.3", title: "Read JSON responses", title_ar: "اقرأ ردود JSON", thumbnail: `${py}/5-3.jpg` },
+        { id: "5.4", title: "Mini-project: a weather report script", title_ar: "مشروع صغير: سكربت لتقرير الطقس", thumbnail: `${py}/5-4.jpg` },
       ],
     },
     {
