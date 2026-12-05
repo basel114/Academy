@@ -161,10 +161,10 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
       title: "Module 2: Loops and conditions",
       title_ar: "الوحدة 2: الحلقات والشروط",
       lessons: [
-        { id: "2.1", title: "if, elif and else", title_ar: "الشروط if وelif وelse" },
-        { id: "2.2", title: "Lists and for loops", title_ar: "القوائم وحلقة for" },
-        { id: "2.3", title: "while loops and break", title_ar: "حلقة while والأمر break" },
-        { id: "2.4", title: "Mini-project: a number guessing game", title_ar: "مشروع صغير: لعبة تخمين الرقم" },
+        { id: "2.1", title: "if, elif and else", title_ar: "الشروط if وelif وelse", thumbnail: `${py}/2-1.jpg` },
+        { id: "2.2", title: "Lists and for loops", title_ar: "القوائم وحلقة for", thumbnail: `${py}/2-2.jpg` },
+        { id: "2.3", title: "while loops and break", title_ar: "حلقة while والأمر break", thumbnail: `${py}/2-3.jpg` },
+        { id: "2.4", title: "Mini-project: a number guessing game", title_ar: "مشروع صغير: لعبة تخمين الرقم", thumbnail: `${py}/2-4.jpg` },
       ],
     },
     {
