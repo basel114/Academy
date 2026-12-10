@@ -151,7 +151,16 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
       title: "Module 1: Variables and types",
       title_ar: "الوحدة 1: المتغيرات والأنواع",
       lessons: [
-        { id: "1.1", title: "Install Python and run your first script", title_ar: "ثبّت بايثون وشغّل أول سكربت", thumbnail: `${py}/1-1.jpg` },
+        {
+          id: "1.1",
+          title: "Install Python and run your first script",
+          title_ar: "ثبّت بايثون وشغّل أول سكربت",
+          thumbnail: `${py}/1-1.jpg`,
+          free: {
+            slides: "/free/python-foundations/lesson-1-1-slides.pdf",
+            worksheet: "/free/python-foundations/lesson-1-1-worksheet.pdf",
+          },
+        },
         { id: "1.2", title: "Variables and naming", title_ar: "المتغيرات وتسميتها", thumbnail: `${py}/1-2.jpg` },
         { id: "1.3", title: "Numbers, strings and booleans", title_ar: "الأرقام والنصوص والقيم المنطقية", thumbnail: `${py}/1-3.jpg` },
         { id: "1.4", title: "Input, output and f-strings", title_ar: "الإدخال والإخراج وf-strings", thumbnail: `${py}/1-4.jpg` },
