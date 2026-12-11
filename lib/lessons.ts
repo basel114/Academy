@@ -222,7 +222,15 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
       title: "Module 1: Type narrowing",
       title_ar: "الوحدة 1: تضييق الأنواع",
       lessons: [
-        { id: "1.1", title: "Set up a TypeScript project", title_ar: "جهّز مشروع تايب سكريبت" },
+        {
+          id: "1.1",
+          title: "Set up a TypeScript project",
+          title_ar: "جهّز مشروع تايب سكريبت",
+          free: {
+            slides: "/free/typescript-workshop/lesson-1-1-slides.pdf",
+            worksheet: "/free/typescript-workshop/lesson-1-1-worksheet.pdf",
+          },
+        },
         { id: "1.2", title: "Basic types and inference", title_ar: "الأنواع الأساسية والاستنتاج" },
         { id: "1.3", title: "Union types and narrowing", title_ar: "أنواع الاتحاد وتضييقها" },
         { id: "1.4", title: "Type guards and unknown", title_ar: "حراس الأنواع والنوع unknown" },
