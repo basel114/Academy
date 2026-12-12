@@ -131,6 +131,37 @@
       "level": "intermediate",
       "cover_image": "/covers/typescript-workshop.jpg",
       "is_featured": false
+    },
+    {
+      "slug": "ai-apps",
+      "title": "Building Apps with AI APIs",
+      "title_ar": "بناء تطبيقات بالذكاء الاصطناعي",
+      "instructor_name": "Basel",
+      "instructor_name_ar": "باسل",
+      "duration_hours": 14,
+      "price": 79,
+      "description": "Call AI models from your own code and ship a real app: chat, structured data, tools, your own documents and agents, in Python and TypeScript.",
+      "description_ar": "استدعِ نماذج الذكاء الاصطناعي من كودك وابنِ تطبيقًا حقيقيًا: محادثة وبيانات منظمة وأدوات ومستنداتك ووكلاء، ببايثون وتايب سكريبت.",
+      "curriculum": [
+        "Getting started with AI APIs",
+        "Conversations in code",
+        "Structured outputs and tools",
+        "Apps on your own data",
+        "Agents and production",
+        "Final project: ship an AI app"
+      ],
+      "curriculum_ar": [
+        "البداية مع واجهات الذكاء الاصطناعي",
+        "المحادثة في الكود",
+        "بيانات منظمة وأدوات",
+        "تطبيقات على بياناتك",
+        "الوكلاء والإنتاج",
+        "المشروع النهائي: انشر تطبيق ذكاء اصطناعي"
+      ],
+      "category_id": "ai",
+      "level": "intermediate",
+      "cover_image": "/covers/ai.svg",
+      "is_featured": false
     }
   ]
 }
