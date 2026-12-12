@@ -10,6 +10,8 @@ import { getLocale } from "@/lib/i18n";
 import { formatPrice, messages } from "@/lib/messages";
 import { currentUser, supabase } from "@/lib/supabase/server";
 
+const introVideos = new Set(["ai-essentials", "prompt-design", "python-foundations", "typescript-workshop"]);
+
 export default async function CourseDetails({ params }: { params: Promise<{ slug: string }> }) {
   const [{ slug }, { courses, categories }, locale, user, client] = await Promise.all([params, getCatalog(), getLocale(), currentUser(), supabase()]);
   const course = courses.find(item => item.slug === slug);
@@ -31,6 +33,9 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
         <p className="intro">{ar ? course.description_ar : course.description}</p>
         <p className="instructor"><strong>{t.instructor}</strong> · {ar ? course.instructor_name_ar : course.instructor_name}</p>
         <Metadata course={course} locale={locale}/>
+        {introVideos.has(course.slug) && <video key={locale} className="intro-video" controls preload="metadata" playsInline poster={course.cover_image} aria-label={t.introVideo}>
+          <source src={`/intro/${course.slug}-${ar ? "ar" : "en"}.mp4`} type="video/mp4"/>
+        </video>}
         <div className="curriculum"><h2>{t.curriculum}</h2><ul>{(ar ? course.curriculum_ar : course.curriculum).map(item => <li key={item}><CheckCircle2 size={19} aria-hidden="true"/>{item}</li>)}</ul></div>
         {modules && <div className="lessons">
           <h2>{t.lessonsTitle}</h2>
