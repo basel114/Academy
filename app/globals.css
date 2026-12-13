@@ -116,6 +116,7 @@ input, select { width: 100%; min-height: 46px; border: 1px solid var(--line); bo
 .detail-grid { display: grid; gap: 2rem; margin-top: 1.35rem; align-items: start; }
 .intro { margin-block: 1rem; font-size: 1.1rem; }
 .instructor { margin-bottom: .8rem; }
+.intro-video { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 1.5rem; border-radius: 14px; background: #091633; }
 .curriculum { margin-top: 2rem; }
 .curriculum ul { margin-top: .8rem; }
 .curriculum li { display: flex; gap: .65rem; align-items: center; padding-block: .65rem; border-bottom: 1px solid var(--line); }
