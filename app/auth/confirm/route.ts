@@ -15,7 +15,8 @@ export async function GET(request: NextRequest) {
   const path = result && !result.error
     ? recovery ? "/forgot-password?reset=1" : safeNext(params.get("next"))
     : "/forgot-password?invalid=1";
-  const response = NextResponse.redirect(new URL(path, request.url));
+  // Relative Location: behind Hostinger's proxy request.url points at 0.0.0.0:3000.
+  const response = new NextResponse(null, { status: 303, headers: { Location: path } });
   response.headers.set("Cache-Control", "private, no-store");
   return response;
 }
