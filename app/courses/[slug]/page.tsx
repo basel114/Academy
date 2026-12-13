@@ -10,7 +10,7 @@ import { getLocale } from "@/lib/i18n";
 import { formatPrice, messages } from "@/lib/messages";
 import { currentUser, supabase } from "@/lib/supabase/server";
 
-const introVideos = new Set(["ai-essentials", "prompt-design", "python-foundations", "typescript-workshop"]);
+const introVideos = new Set(["ai-essentials", "prompt-design", "python-foundations", "typescript-workshop", "ai-apps"]);
 
 export default async function CourseDetails({ params }: { params: Promise<{ slug: string }> }) {
   const [{ slug }, { courses, categories }, locale, user, client] = await Promise.all([params, getCatalog(), getLocale(), currentUser(), supabase()]);
