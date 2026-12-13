@@ -12,6 +12,7 @@ const ai = "/lessons/ai-essentials";
 const pd = "/lessons/prompt-design";
 const py = "/lessons/python-foundations";
 const ts = "/lessons/typescript-workshop";
+const aa = "/lessons/ai-apps";
 
 export const lessonsByCourse: Record<string, LessonModule[]> = {
   "ai-essentials": [
@@ -282,60 +283,65 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
       title: "Module 1: Getting started with AI APIs",
       title_ar: "الوحدة 1: البداية مع واجهات الذكاء الاصطناعي",
       lessons: [
-        { id: "1.1", title: "What an AI API is (vs the chat app)", title_ar: "ما هو AI API وما الفرق بينه وبين تطبيق المحادثة" },
-        { id: "1.2", title: "API keys and keeping secrets safe", title_ar: "مفاتيح الـAPI وحماية الأسرار" },
-        { id: "1.3", title: "Your first API call in Python and TypeScript", title_ar: "أول طلب API ببايثون وتايب سكريبت" },
-        { id: "1.4", title: "Tokens, models and what each call costs", title_ar: "التوكنز والموديلات وتكلفة كل طلب" },
+        { id: "1.1", title: "What an AI API is (vs the chat app)", title_ar: "ما هو AI API وما الفرق بينه وبين تطبيق المحادثة", thumbnail: `${aa}/1-1.jpg`,
+          free: {
+            slides: "/free/ai-apps/lesson-1-1-slides.pdf",
+            worksheet: "/free/ai-apps/lesson-1-1-worksheet.pdf",
+          },
+        },
+        { id: "1.2", title: "API keys and keeping secrets safe", title_ar: "مفاتيح الـAPI وحماية الأسرار", thumbnail: `${aa}/1-2.jpg` },
+        { id: "1.3", title: "Your first API call in Python and TypeScript", title_ar: "أول طلب API ببايثون وتايب سكريبت", thumbnail: `${aa}/1-3.jpg` },
+        { id: "1.4", title: "Tokens, models and what each call costs", title_ar: "التوكنز والموديلات وتكلفة كل طلب", thumbnail: `${aa}/1-4.jpg` },
       ],
     },
     {
       title: "Module 2: Conversations in code",
       title_ar: "الوحدة 2: المحادثة في الكود",
       lessons: [
-        { id: "2.1", title: "System prompts and message roles", title_ar: "الـSystem prompt وأدوار الرسائل" },
-        { id: "2.2", title: "Multi-turn chat and conversation history", title_ar: "محادثة متعددة الأدوار وحفظ السجل" },
-        { id: "2.3", title: "Stream responses as they're written", title_ar: "اعرض الرد أثناء كتابته (Streaming)" },
-        { id: "2.4", title: "Handle errors, rate limits and retries", title_ar: "التعامل مع الأخطاء وحدود الاستخدام وإعادة المحاولة" },
+        { id: "2.1", title: "System prompts and message roles", title_ar: "الـSystem prompt وأدوار الرسائل", thumbnail: `${aa}/2-1.jpg` },
+        { id: "2.2", title: "Multi-turn chat and conversation history", title_ar: "محادثة متعددة الأدوار وحفظ السجل", thumbnail: `${aa}/2-2.jpg` },
+        { id: "2.3", title: "Stream responses as they're written", title_ar: "اعرض الرد أثناء كتابته (Streaming)", thumbnail: `${aa}/2-3.jpg` },
+        { id: "2.4", title: "Handle errors, rate limits and retries", title_ar: "التعامل مع الأخطاء وحدود الاستخدام وإعادة المحاولة", thumbnail: `${aa}/2-4.jpg` },
       ],
     },
     {
       title: "Module 3: Structured outputs and tools",
       title_ar: "الوحدة 3: بيانات منظمة وأدوات",
       lessons: [
-        { id: "3.1", title: "Get reliable JSON with structured outputs", title_ar: "مخرجات JSON مضمونة" },
-        { id: "3.2", title: "Tool use: let the model call your functions", title_ar: "دع النموذج يستدعي دوالك (Tool use)" },
-        { id: "3.3", title: "Build a multi-tool assistant", title_ar: "ابنِ مساعدًا بأكثر من أداة" },
-        { id: "3.4", title: "Work with images and PDFs", title_ar: "التعامل مع الصور وملفات PDF" },
+        { id: "3.1", title: "Get reliable JSON with structured outputs", title_ar: "مخرجات JSON مضمونة", thumbnail: `${aa}/3-1.jpg` },
+        { id: "3.2", title: "Tool use: let the model call your functions", title_ar: "دع النموذج يستدعي دوالك (Tool use)", thumbnail: `${aa}/3-2.jpg` },
+        { id: "3.3", title: "Build a multi-tool assistant", title_ar: "ابنِ مساعدًا بأكثر من أداة", thumbnail: `${aa}/3-3.jpg` },
+        { id: "3.4", title: "Work with images and PDFs", title_ar: "التعامل مع الصور وملفات PDF", thumbnail: `${aa}/3-4.jpg` },
       ],
     },
     {
       title: "Module 4: Apps on your own data",
       title_ar: "الوحدة 4: تطبيقات على بياناتك",
       lessons: [
-        { id: "4.1", title: "Embeddings and semantic search", title_ar: "الـEmbeddings والبحث بالمعنى" },
-        { id: "4.2", title: "Build a chat-with-your-documents app (RAG)", title_ar: "ابنِ تطبيق \"اسأل مستنداتك\" (RAG)" },
-        { id: "4.3", title: "Ground answers with citations", title_ar: "إجابات موثقة بالمصادر" },
-        { id: "4.4", title: "Test and evaluate answer quality", title_ar: "اختبر جودة الإجابات وقيّمها" },
+        { id: "4.1", title: "Embeddings and semantic search", title_ar: "الـEmbeddings والبحث بالمعنى", thumbnail: `${aa}/4-1.jpg` },
+        { id: "4.2", title: "Build a chat-with-your-documents app (RAG)", title_ar: "ابنِ تطبيق \"اسأل مستنداتك\" (RAG)", thumbnail: `${aa}/4-2.jpg` },
+        { id: "4.3", title: "Ground answers with citations", title_ar: "إجابات موثقة بالمصادر", thumbnail: `${aa}/4-3.jpg` },
+        { id: "4.4", title: "Test and evaluate answer quality", title_ar: "اختبر جودة الإجابات وقيّمها", thumbnail: `${aa}/4-4.jpg` },
       ],
     },
     {
       title: "Module 5: Agents and production",
       title_ar: "الوحدة 5: الوكلاء والإنتاج",
       lessons: [
-        { id: "5.1", title: "From workflow to agent: the agent loop", title_ar: "من سير العمل للوكيل: حلقة الوكيل" },
-        { id: "5.2", title: "Connect tools with MCP", title_ar: "اربط الأدوات عبر MCP" },
-        { id: "5.3", title: "Guardrails: safety, approvals and prompt injection", title_ar: "الحماية: الأمان والموافقات وحقن الأوامر" },
-        { id: "5.4", title: "Cost and speed: caching, batching, model choice", title_ar: "التكلفة والسرعة: الكاش والدفعات واختيار الموديل" },
+        { id: "5.1", title: "From workflow to agent: the agent loop", title_ar: "من سير العمل للوكيل: حلقة الوكيل", thumbnail: `${aa}/5-1.jpg` },
+        { id: "5.2", title: "Connect tools with MCP", title_ar: "اربط الأدوات عبر MCP", thumbnail: `${aa}/5-2.jpg` },
+        { id: "5.3", title: "Guardrails: safety, approvals and prompt injection", title_ar: "الحماية: الأمان والموافقات وحقن الأوامر", thumbnail: `${aa}/5-3.jpg` },
+        { id: "5.4", title: "Cost and speed: caching, batching, model choice", title_ar: "التكلفة والسرعة: الكاش والدفعات واختيار الموديل", thumbnail: `${aa}/5-4.jpg` },
       ],
     },
     {
       title: "Module 6: Final project: ship an AI app",
       title_ar: "الوحدة 6: المشروع النهائي: انشر تطبيق ذكاء اصطناعي",
       lessons: [
-        { id: "6.1", title: "Plan the app and its prompts", title_ar: "خطّط للتطبيق وأوامره" },
-        { id: "6.2", title: "A secure API route in Next.js", title_ar: "مسار API آمن في Next.js" },
-        { id: "6.3", title: "A chat UI with streaming", title_ar: "واجهة محادثة بالـStreaming" },
-        { id: "6.4", title: "Deploy, monitor and keep it current", title_ar: "انشر التطبيق وراقبه وحدّثه" },
+        { id: "6.1", title: "Plan the app and its prompts", title_ar: "خطّط للتطبيق وأوامره", thumbnail: `${aa}/6-1.jpg` },
+        { id: "6.2", title: "A secure API route in Next.js", title_ar: "مسار API آمن في Next.js", thumbnail: `${aa}/6-2.jpg` },
+        { id: "6.3", title: "A chat UI with streaming", title_ar: "واجهة محادثة بالـStreaming", thumbnail: `${aa}/6-3.jpg` },
+        { id: "6.4", title: "Deploy, monitor and keep it current", title_ar: "انشر التطبيق وراقبه وحدّثه", thumbnail: `${aa}/6-4.jpg` },
       ],
     },
   ],
