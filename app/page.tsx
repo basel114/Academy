@@ -5,11 +5,16 @@ import HeroArt from "@/components/HeroArt";
 import { getCatalog } from "@/lib/catalog";
 import { getLocale } from "@/lib/i18n";
 import { messages } from "@/lib/messages";
+import { JsonLd, courseList } from "@/components/JsonLd";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "/", types: { "text/markdown": "/index.md" } } };
 
 export default async function Home() {
   const [locale, { courses, categories }] = await Promise.all([getLocale(), getCatalog()]);
   const t = messages[locale];
   return <>
+    <JsonLd data={courseList(courses)}/>
     <div className="hero-shell"><section className="wrap hero">
       <div><h1>{t.heroA}<br/><em>{t.heroB}</em></h1><p>{t.heroDesc}</p><Link className="button hero-button" href="/courses">{t.browse}</Link></div>
       <HeroArt/>

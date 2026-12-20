@@ -6,6 +6,7 @@ import { Logout } from "./Forms";
 import { messages, type Locale } from "@/lib/messages";
 import { setPreference } from "@/lib/preferences";
 import { currentUser, supabase } from "@/lib/supabase/server";
+import { site } from "@/lib/site";
 
 export async function Navbar({ locale, theme }: { locale: Locale; theme: "dark" | "light" }) {
   const t = messages[locale];
@@ -34,6 +35,13 @@ export function Footer({ locale }: { locale: Locale }) {
   const t = messages[locale];
   return <footer className="footer"><div className="wrap footer-inner">
     <div><Logo/><p>{t.footer}</p></div>
-    <Link href="/courses"><BookOpen size={18}/>{t.courses}</Link>
+    <nav className="footer-links" aria-label={t.about}>
+      <Link href="/courses"><BookOpen size={18}/>{t.courses}</Link>
+      <Link href="/about">{t.about}</Link>
+      <Link href="/contact">{t.contact}</Link>
+      <Link href="/terms">{t.terms}</Link>
+      <Link href="/privacy">{t.privacy}</Link>
+      {site.email && <a href={`mailto:${site.email}`} dir="ltr">{site.email}</a>}
+    </nav>
   </div></footer>;
 }

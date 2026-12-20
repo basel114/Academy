@@ -9,6 +9,14 @@ import { getCatalog } from "@/lib/catalog";
 import { getLocale } from "@/lib/i18n";
 import { formatPrice, messages } from "@/lib/messages";
 import { currentUser, supabase } from "@/lib/supabase/server";
+import { JsonLd, courseNode } from "@/components/JsonLd";
+import type { Metadata as PageMetadata } from "next";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<PageMetadata> {
+  const [{ slug }, { courses }] = await Promise.all([params, getCatalog()]);
+  const course = courses.find(item => item.slug === slug);
+  return course ? { title: course.title, description: course.description, alternates: { canonical: `/courses/${course.slug}` } } : {};
+}
 
 const introVideos = new Set(["ai-essentials", "prompt-design", "python-foundations", "typescript-workshop", "ai-apps"]);
 
@@ -25,6 +33,7 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
     : null;
   if (enrollment?.error) throw new Error("Booking status unavailable");
   return <section className="wrap section page">
+    <JsonLd data={{ "@context": "https://schema.org", ...courseNode(course) }}/>
     <Link href="/courses" className="text-link">{t.courses}</Link>
     <div className="detail-grid">
       <div>

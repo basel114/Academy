@@ -83,5 +83,9 @@
   "slidesPdf": "Slides (PDF)",
   "worksheetPdf": "Worksheet (PDF)",
   "includedWithBooking": "Included when you book",
-  "moreModules": "More modules are on the way."
+  "moreModules": "More modules are on the way.",
+  "about": "About",
+  "contact": "Contact",
+  "terms": "Terms",
+  "privacy": "Privacy"
 }
