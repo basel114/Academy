@@ -3,6 +3,7 @@ export type Lesson = {
   title: string;
   title_ar: string;
   thumbnail?: string;
+  video?: string;
   free?: { slides: string; worksheet: string };
 };
 
@@ -25,6 +26,7 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
           title: "What AI can and can't do for your work",
           title_ar: "ما الذي يستطيع الذكاء الاصطناعي فعله لعملك وما لا يستطيع",
           thumbnail: `${ai}/1-1.jpg`,
+          video: `${ai}/1-1-en.mp4`,
           free: {
             slides: "/free/ai-essentials/lesson-1-1-slides.pdf",
             worksheet: "/free/ai-essentials/lesson-1-1-worksheet.pdf",
