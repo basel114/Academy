@@ -21,6 +21,7 @@ export const organizationGraph = () => ({
       description: site.description,
       ...(site.email && { email: site.email }),
       ...(site.telephone && { telephone: site.telephone }),
+      ...(Object.keys(site.address).length > 0 && { address: { "@type": "PostalAddress", ...site.address } }),
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",

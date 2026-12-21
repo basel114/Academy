@@ -7,6 +7,8 @@ export const site = {
   logo: "https://baseleducate.com/favicon.svg",
   email: "baselosama47@gmail.com" as string,
   telephone: "+20 100 677 8835" as string,
+  // Fill in with the owner's confirmed address; the JSON-LD address is omitted while it is empty.
+  address: {} as { streetAddress?: string; addressLocality?: string; addressRegion?: string; addressCountry?: string },
   founder: { name: "Basel", url: "https://engbasel.com" },
   sameAs: ["https://engbasel.com", "https://github.com/basel114"],
   languages: ["en", "ar"],
