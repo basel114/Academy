@@ -24,6 +24,11 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
     ? await client.from("enrollments").select("id").eq("user_id", user.id).eq("course_id", course.id).maybeSingle()
     : null;
   if (enrollment?.error) throw new Error("Booking status unavailable");
+  const storedPaths = enrollment?.data && modules ? modules.flatMap(module => module.lessons.flatMap(lesson => lesson.stored_video ? [lesson.stored_video] : [])) : [];
+  const signed = client && storedPaths.length
+    ? await client.storage.from("lesson-videos").createSignedUrls(storedPaths, 6 * 60 * 60)
+    : null;
+  const storedUrls = new Map((signed?.data ?? []).flatMap(item => item.path && item.signedUrl ? [[item.path, item.signedUrl] as const] : []));
   return <section className="wrap section page">
     <Link href="/courses" className="text-link">{t.courses}</Link>
     <div className="detail-grid">
@@ -41,10 +46,12 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
           <h2>{t.lessonsTitle}</h2>
           {modules.map(module => <section className="lesson-module" key={module.title}>
             <h3>{ar ? module.title_ar : module.title}</h3>
-            <ul className="lesson-grid">{module.lessons.map(lesson => <li className="lesson" key={lesson.id}>
-              {lesson.video
-                ? <video className="lesson-video" controls preload="none" playsInline poster={lesson.thumbnail ?? course.cover_image} aria-label={`${t.lessonVideo} ${lesson.id}`}>
-                    <source src={lesson.video} type="video/mp4"/>
+            <ul className="lesson-grid">{module.lessons.map(lesson => {
+              const src = !ar && lesson.video_en ? lesson.video_en : lesson.video ?? (lesson.stored_video && storedUrls.get(lesson.stored_video));
+              return <li className="lesson" key={lesson.id}>
+              {src
+                ? <video key={`${lesson.id}-${locale}`} className="lesson-video" controls preload="none" playsInline poster={lesson.thumbnail ?? course.cover_image} aria-label={`${t.lessonVideo} ${lesson.id}`}>
+                    <source src={src} type="video/mp4"/>
                   </video>
                 : <Image src={lesson.thumbnail ?? course.cover_image} alt="" width={480} height={270} unoptimized/>}
               <div className="lesson-body">
@@ -55,9 +62,12 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
                       <a href={lesson.free.slides} download><Download size={16} aria-hidden="true"/>{t.slidesPdf}</a>
                       <a href={lesson.free.worksheet} download><Download size={16} aria-hidden="true"/>{t.worksheetPdf}</a>
                     </div></>
-                  : <p className="lesson-locked"><Lock size={15} aria-hidden="true"/>{t.includedWithBooking}</p>}
+                  : src
+                    ? null
+                    : <p className="lesson-locked"><Lock size={15} aria-hidden="true"/>{t.includedWithBooking}</p>}
               </div>
-            </li>)}</ul>
+            </li>;
+            })}</ul>
           </section>)}
           <p className="lesson-more">{t.moreModules}</p>
         </div>}
