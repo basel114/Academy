@@ -104,7 +104,11 @@ p { color: var(--muted); }
 .footer { border-top: 1px solid var(--line); background: var(--paper); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-block: 1.6rem; }
 .footer-inner p { margin-top: .4rem; font-size: .9rem; }
-.footer-inner > a { display: flex; align-items: center; gap: .55rem; font-weight: 650; }
+.footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.footer-links a { display: flex; align-items: center; gap: .55rem; font-weight: 650; }
+.info-page .info-body { max-width: 70ch; line-height: 1.7; }
+.info-page h2 { margin-bottom: .4rem; }
+.info-page a { text-decoration: underline; }
 .filters { display: grid; gap: .75rem; margin-bottom: 1.5rem; }
 input, select { width: 100%; min-height: 46px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--paper); padding: .55rem .75rem; }
 .search-field, .select-field { position: relative; }

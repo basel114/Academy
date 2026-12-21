@@ -3,6 +3,9 @@ import { CourseCard } from "@/components/Courses";
 import { getCatalog } from "@/lib/catalog";
 import { getLocale } from "@/lib/i18n";
 import { messages } from "@/lib/messages";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Courses", description: "Browse practical courses in AI tools and programming, in English and Arabic.", alternates: { canonical: "/courses" } };
 
 export default async function Courses({ searchParams }: { searchParams: Promise<{ q?: string | string[]; category?: string | string[] }> }) {
   const [locale, { courses, categories }, params] = await Promise.all([getLocale(), getCatalog(), searchParams]);
