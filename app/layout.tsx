@@ -6,6 +6,7 @@ import { getLocale, getTheme } from "@/lib/i18n";
 import { messages } from "@/lib/messages";
 import { Footer, Navbar } from "@/components/Shell";
 import { JsonLd, organizationGraph } from "@/components/JsonLd";
+import { WebMcp } from "@/components/WebMcp";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 export default async function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [locale, theme] = await Promise.all([getLocale(), getTheme()]);
   return <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={theme}>
-    <head><JsonLd data={organizationGraph()}/></head>
+    <head><JsonLd data={organizationGraph()}/><WebMcp/></head>
     <body>
       <a className="skip" href="#main">{messages[locale].skip}</a>
       <Navbar locale={locale} theme={theme}/>

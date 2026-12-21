@@ -5,6 +5,9 @@ import { getLocale } from "@/lib/i18n";
 import { messages } from "@/lib/messages";
 import type { Metadata } from "next";
 
+// Declarative WebMCP: lets an in-browser agent fill and submit the course search.
+const webMcpForm = { toolname: "search_courses", tooldescription: "Search Basel Academy courses by text (English or Arabic) and optional category." } as Record<string, string>;
+
 export const metadata: Metadata = { title: "Courses", description: "Browse practical courses in AI tools and programming, in English and Arabic.", alternates: { canonical: "/courses" } };
 
 export default async function Courses({ searchParams }: { searchParams: Promise<{ q?: string | string[]; category?: string | string[] }> }) {
@@ -18,7 +21,7 @@ export default async function Courses({ searchParams }: { searchParams: Promise<
   ].some(value => value.toLocaleLowerCase(locale).includes(normalized)));
   return <section className="wrap section page">
     <div className="page-head"><h1>{t.courses}</h1><p>{t.catalogDesc}</p></div>
-    <form className="filters" action="/courses" key={JSON.stringify([query, category])}>
+    <form className="filters" action="/courses" key={JSON.stringify([query, category])} {...webMcpForm}>
       <label className="search-field"><Search size={18} aria-hidden="true"/><span className="sr-only">{t.search}</span><input name="q" defaultValue={query} placeholder={t.search} maxLength={120} type="search"/></label>
       <label className="select-field"><span className="sr-only">{t.filter}</span><select name="category" defaultValue={category}><option value="">{t.allCategories}</option>{categories.map(item => <option value={item.id} key={item.id}>{locale === "ar" ? item.name_ar : item.name}</option>)}</select><ChevronDown size={16} aria-hidden="true"/></label>
       <button className="button primary">{t.search}</button>
