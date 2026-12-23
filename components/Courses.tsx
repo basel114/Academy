@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Clock3, Gauge, Sparkles, Code2, PanelsTopLeft, Palette, MessagesSquare, BookOpen } from "lucide-react";
 import type { Course, Category } from "@/lib/catalog";
-import { messages, formatPrice, type Locale } from "@/lib/messages";
+import { messages, formatEgp, formatPrice, type Locale } from "@/lib/messages";
 export const icons = { ai: Sparkles, programming: Code2, web: PanelsTopLeft, graphic: Palette, english: MessagesSquare, italian: BookOpen };
 
 export function Cover({ course, priority }: { course: Course; priority?: boolean }) {
@@ -24,7 +24,7 @@ export function CourseCard({ course, category, locale }: { course: Course; categ
         {category && <p className="course-category">{ar ? category.name_ar : category.name}</p>}
         <h3>{ar ? course.title_ar : course.title}</h3>
         <p>{ar ? course.instructor_name_ar : course.instructor_name}</p>
-        <div className="course-foot"><Metadata course={course} locale={locale}/><strong>{formatPrice(course.price, locale)}</strong></div>
+        <div className="course-foot"><Metadata course={course} locale={locale}/><strong>{Number(course.price_egp) > 0 ? formatEgp(Number(course.price_egp), locale) : formatPrice(course.price, locale)}</strong></div>
       </div>
     </Link>
   </article>;
