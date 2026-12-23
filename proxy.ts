@@ -35,7 +35,7 @@ async function session(request: NextRequest) {
     },
   });
   const user = client ? (await client.auth.getUser()).data.user : null;
-  if (!user && /^\/(my-courses|profile)(\/|$)/.test(request.nextUrl.pathname)) {
+  if (!user && /^\/(my-courses|profile|admin|payments)(\/|$)/.test(request.nextUrl.pathname)) {
     const login = new URL("/login", request.url);
     login.searchParams.set("next", request.nextUrl.pathname + request.nextUrl.search);
     const redirect = NextResponse.redirect(login);

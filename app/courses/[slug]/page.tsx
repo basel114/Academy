@@ -7,8 +7,9 @@ import { Cover, Metadata } from "@/components/Courses";
 import { Booking } from "@/components/Forms";
 import { getCatalog } from "@/lib/catalog";
 import { getLocale } from "@/lib/i18n";
-import { formatPrice, messages } from "@/lib/messages";
+import { formatEgp, formatPrice, messages } from "@/lib/messages";
 import { currentUser, supabase } from "@/lib/supabase/server";
+import { kashierConfig } from "@/lib/payments/kashier";
 import { JsonLd, courseNode } from "@/components/JsonLd";
 import type { Metadata as PageMetadata } from "next";
 
@@ -36,6 +37,9 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
   const signed = client && storedPaths.length
     ? await client.storage.from("lesson-videos").createSignedUrls(storedPaths, 6 * 60 * 60)
     : null;
+  const free = Number(course.price) === 0;
+  const priceEgp = Number(course.price_egp);
+  const payable = !free && priceEgp > 0 && !!kashierConfig() && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
   const storedUrls = new Map((signed?.data ?? []).flatMap(item => item.path && item.signedUrl ? [[item.path, item.signedUrl] as const] : []));
   return <section className="wrap section page">
     <JsonLd data={{ "@context": "https://schema.org", ...courseNode(course) }}/>
@@ -81,7 +85,7 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
           <p className="lesson-more">{t.moreModules}</p>
         </div>}
       </div>
-      <aside className="booking-card"><Cover course={course} priority/><div className="stack booking-body"><strong className="price">{formatPrice(course.price, locale)}</strong><p>{t.demo}</p><Booking slug={slug} enrolled={!!enrollment?.data} locale={locale}/></div></aside>
+      <aside className="booking-card"><Cover course={course} priority/><div className="stack booking-body"><strong className="price">{priceEgp > 0 ? formatEgp(priceEgp, locale) : formatPrice(course.price, locale)}</strong><p>{free ? t.demo : payable ? t.payMethods : t.paymentsSoon}</p><Booking slug={slug} enrolled={!!enrollment?.data} locale={locale} mode={free ? "free" : payable ? "pay" : "closed"}/></div></aside>
     </div>
   </section>;
 }

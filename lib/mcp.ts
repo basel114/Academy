@@ -7,7 +7,7 @@ export const protocolVersions = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const course = (item: Course) => ({
   slug: item.slug, title: item.title, title_ar: item.title_ar, description: item.description, description_ar: item.description_ar,
   instructor: item.instructor_name, category: item.category_id, level: item.level, duration_hours: item.duration_hours,
-  price_usd: item.price, url: absolute(`/courses/${item.slug}`), curriculum: item.curriculum,
+  price_usd: item.price, price_egp: item.price_egp ?? null, url: absolute(`/courses/${item.slug}`), curriculum: item.curriculum,
 });
 
 export const tools = [

@@ -25,7 +25,7 @@ export default async function MyCourses() {
       : <div className="stack">{data.map(({ id, course, created_at, status }) => course && <article className="enrollment" key={id}>
         <Link href={`/courses/${course.slug}`} aria-label={ar ? course.title_ar : course.title}><Cover course={course}/></Link>
         <div><span className="status">{t[status]}</span><h2><Link href={`/courses/${course.slug}`}>{ar ? course.title_ar : course.title}</Link></h2><p>{ar ? course.instructor_name_ar : course.instructor_name}</p><p>{t.bookedOn} · <time dateTime={created_at}>{date.format(new Date(created_at))}</time></p></div>
-        <CancelBooking id={id} locale={locale}/>
+        {Number(course.price) === 0 && <CancelBooking id={id} locale={locale}/>}
       </article>)}</div>}
   </section>;
 }
