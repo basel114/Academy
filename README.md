@@ -34,3 +34,30 @@ Both URLs supplied by the app contain an initial query parameter. Configure the 
 - Run `npm run lint`, `npm run typecheck`, and `npm run build`.
 - Run [the rollback-only isolation test](supabase/tests/enrollment_rls.sql) in the SQL editor as the database owner after applying the migration and seed. It verifies own-row access, duplicate rejection, profile creation, cross-account read/write isolation, and cancellation.
 - Create an account, confirm the email if required, log in, browse and book a course, check My Courses, cancel the booking, then log out. Open a course while logged out and select **Book this course** to check the return path after login.
+
+## Online payments (Kashier)
+
+Paid courses are unlocked only after Kashier confirms the payment. Students can still book free courses (price 0) themselves.
+
+1. Run [the payments migration](supabase/migrations/202612230001_payments.sql) once in the Supabase SQL editor. It adds `courses.price_egp`, a `payments` table, an admin role on `profiles`, and stops students from enrolling in paid courses without paying.
+2. Set each paid course's price in Egyptian pounds, for example `update public.courses set price_egp = 750 where slug = 'ai-essentials';`. A course without `price_egp` shows "enrollment opens soon".
+3. In the hosting settings add `SUPABASE_SERVICE_ROLE_KEY`, `KASHIER_MERCHANT_ID`, `KASHIER_API_KEY`, `KASHIER_SECRET_KEY` and `KASHIER_MODE` (`test` first), then rebuild.
+4. Kashier calls `https://<site>/api/payments/kashier` after each payment. The app checks the `x-kashier-signature` HMAC with the Payment API key and that the order, amount and currency match before it enrolls the student.
+5. Test with Kashier's test card `5123450000000008`, expiry `06/25`, CVV `100`, or test wallet `01010101010` (Vodafone Cash). Switch `KASHIER_MODE` to `live` with live keys only after Kashier activates the account.
+
+InstaPay and wallets appear in the hosted checkout only when they are enabled on the Kashier account.
+
+## Admin
+
+There is no admin sign-up. An admin is a normal account whose profile has `role = 'admin'`. Create and confirm the account on the site, then run once in the SQL editor:
+
+```sql
+update public.profiles set role = 'admin'
+where id = (select id from auth.users where email = 'you@example.com');
+```
+
+Signed in as that account, open `/admin` to see students (and confirm an email by hand if the confirmation email didn't arrive), payments and enrollments. The page needs `SUPABASE_SERVICE_ROLE_KEY` on the server.
+
+## Email
+
+Supabase Auth sends the sign-up confirmation and password reset emails. Its built-in sender only delivers to the Supabase organization's team members and a few emails per hour, so set **Authentication → Emails → SMTP Settings** to the domain mailbox: host `smtp.hostinger.com`, port `465`, the mailbox address as username and sender, and its password. Then raise **Authentication → Rate Limits → emails per hour**.

@@ -2,7 +2,7 @@ import { getCatalog, type Course } from "./catalog";
 import { absolute, site } from "./site";
 
 const coursePath = (course: Course) => `/courses/${course.slug}`;
-const price = (course: Course) => `$${course.price} USD`;
+const price = (course: Course) => Number(course.price_egp) > 0 ? `EGP ${Number(course.price_egp)}` : `$${course.price} USD`;
 
 export const textHeaders = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" };
 export const markdownHeaders = { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "public, max-age=3600", Vary: "Accept" };
@@ -14,7 +14,7 @@ export async function llmsTxt() {
 
 > ${site.description}
 
-Courses are taught by ${site.founder.name} in English and Arabic. Each course page lists the curriculum, duration, level and price; some lessons have free slide and worksheet PDFs. Booking needs a free account. Prices are in USD.
+Courses are taught by ${site.founder.name} in English and Arabic. Each course page lists the curriculum, duration, level and price; some lessons have free slide and worksheet PDFs. Enrolling needs a free account. Paid courses are paid online in Egyptian pounds by card, mobile wallet or InstaPay.
 
 ## Courses
 

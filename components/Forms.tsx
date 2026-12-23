@@ -3,6 +3,7 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { authenticate, logout } from "@/lib/auth-actions";
 import { bookCourse, cancelCourse } from "@/lib/enrollment-actions";
+import { startPayment } from "@/lib/payment-actions";
 import { messages, type Locale } from "@/lib/messages";
 import type { ActionState } from "@/lib/action-state";
 
@@ -29,13 +30,14 @@ export function AuthForm({ mode, locale, next, initial }: {
   </form>;
 }
 
-export function Booking({ slug, enrolled, locale }: { slug: string; enrolled: boolean; locale: Locale }) {
+export function Booking({ slug, enrolled, locale, mode }: { slug: string; enrolled: boolean; locale: Locale; mode: "free" | "pay" | "closed" }) {
   const t = messages[locale];
-  const [state, action, pending] = useActionState(bookCourse.bind(null, slug), {});
+  const [state, action, pending] = useActionState((mode === "pay" ? startPayment : bookCourse).bind(null, slug), {});
   return <>
     {enrolled || state.notice
       ? <Link className="button primary" href="/my-courses">{t.booked}</Link>
-      : <form action={action}><button className="button primary w-full" disabled={pending}>{pending ? t.loading : t.book}</button></form>}
+      : mode === "closed" ? null
+      : <form action={action}><button className="button primary w-full" disabled={pending}>{pending ? t.loading : mode === "pay" ? t.payNow : t.book}</button></form>}
     <div className={state.notice ? "toast" : ""}><Feedback state={state} locale={locale}/></div>
   </>;
 }

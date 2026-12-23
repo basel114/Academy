@@ -56,7 +56,7 @@ export const courseNode = (course: Course) => ({
   educationalLevel: course.level,
   provider: { "@id": orgId },
   instructor: { "@type": "Person", name: course.instructor_name },
-  offers: { "@type": "Offer", price: course.price, priceCurrency: "USD", category: "Paid", url: absolute(`/courses/${course.slug}`) },
+  offers: { "@type": "Offer", price: Number(course.price_egp) > 0 ? Number(course.price_egp) : course.price, priceCurrency: Number(course.price_egp) > 0 ? "EGP" : "USD", category: "Paid", url: absolute(`/courses/${course.slug}`) },
   hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: `PT${course.duration_hours}H` },
 });
 
