@@ -24,4 +24,17 @@ insert into public.courses (slug, title, title_ar, instructor_name, instructor_n
   ('ai-apps', 'Building Apps with AI APIs', 'بناء تطبيقات بالذكاء الاصطناعي', 'Basel', 'باسل', 14, 79, 'Call AI models from your own code and ship a real app: chat, structured data, tools, your own documents and agents, in Python and TypeScript.', 'استدعِ نماذج الذكاء الاصطناعي من كودك وابنِ تطبيقًا حقيقيًا: محادثة وبيانات منظمة وأدوات ومستنداتك ووكلاء، ببايثون وتايب سكريبت.', '["Getting started with AI APIs", "Conversations in code", "Structured outputs and tools", "Apps on your own data", "Agents and production", "Final project: ship an AI app"]', '["البداية مع واجهات الذكاء الاصطناعي", "المحادثة في الكود", "بيانات منظمة وأدوات", "تطبيقات على بياناتك", "الوكلاء والإنتاج", "المشروع النهائي: انشر تطبيق ذكاء اصطناعي"]', 'ai', 'intermediate', '/covers/ai.svg', false)
 on conflict (slug) do update set title = excluded.title, title_ar = excluded.title_ar, instructor_name = excluded.instructor_name, instructor_name_ar = excluded.instructor_name_ar, duration_hours = excluded.duration_hours, price = excluded.price, description = excluded.description, description_ar = excluded.description_ar, curriculum = excluded.curriculum, curriculum_ar = excluded.curriculum_ar, category_id = excluded.category_id, level = excluded.level, cover_image = excluded.cover_image, is_featured = excluded.is_featured;
 
+-- Prices in Egyptian pounds for online payment (about EGP 54 per USD, Dec 2026, rounded to 50).
+-- Runs only after the payments migration adds price_egp.
+do $$
+begin
+  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'courses' and column_name = 'price_egp') then
+    update public.courses set price_egp = case slug
+      when 'ai-essentials' then 2100 when 'prompt-design' then 2650 when 'python-foundations' then 3200
+      when 'typescript-workshop' then 3750 when 'ai-apps' then 4250 end
+    where slug in ('ai-essentials', 'prompt-design', 'python-foundations', 'typescript-workshop', 'ai-apps') and price_egp is null;
+  end if;
+end;
+$$;
+
 commit;
