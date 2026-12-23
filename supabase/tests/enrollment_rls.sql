@@ -4,11 +4,15 @@ begin;
 insert into auth.users (id, email, raw_user_meta_data) values
   ('73251506-97dd-4c93-8399-79547d1fe001', 'basel-rls-a@example.invalid', '{"full_name":"Learner A"}'),
   ('73251506-97dd-4c93-8399-79547d1fe002', 'basel-rls-b@example.invalid', '{"full_name":"Learner B"}');
+-- A free course fixture: only free courses can be booked by students themselves.
+insert into public.courses (slug, title, title_ar, instructor_name, instructor_name_ar, duration_hours, price, description, description_ar, curriculum, curriculum_ar, category_id, level, cover_image)
+select 'rls-free-fixture', 'Free fixture', 'Free fixture', 'Test', 'Test', 1, 0, 'Fixture', 'Fixture', '[]', '[]', id, 'beginner', '/covers/ai.svg'
+from public.categories limit 1;
 
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '73251506-97dd-4c93-8399-79547d1fe001', true);
 insert into public.enrollments (user_id, course_id)
-select auth.uid(), id from public.courses where slug = 'ai-essentials';
+select auth.uid(), id from public.courses where slug = 'rls-free-fixture';
 
 do $$
 begin
@@ -19,8 +23,25 @@ begin
     raise exception 'Profile trigger did not create the profile';
   end if;
   begin
+    update public.profiles set role = 'admin' where id = auth.uid();
+    raise exception 'Student could change own role';
+  exception when insufficient_privilege then null;
+  end;
+  begin
     insert into public.enrollments (user_id, course_id)
-    select auth.uid(), id from public.courses where slug = 'ai-essentials';
+    select auth.uid(), id from public.courses where price > 0 limit 1;
+    raise exception 'Paid course was booked without payment';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    insert into public.payments (user_id, course_id, amount)
+    select auth.uid(), id, 1 from public.courses where price > 0 limit 1;
+    raise exception 'Student could write a payment row';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    insert into public.enrollments (user_id, course_id)
+    select auth.uid(), id from public.courses where slug = 'rls-free-fixture';
     raise exception 'Duplicate enrollment was accepted';
   exception when unique_violation then null;
   end;
@@ -31,13 +52,16 @@ select set_config('request.jwt.claim.sub', '73251506-97dd-4c93-8399-79547d1fe002
 do $$
 declare
   other_user uuid := '73251506-97dd-4c93-8399-79547d1fe001';
-  course uuid := (select id from public.courses where slug = 'ai-essentials');
+  course uuid := (select id from public.courses where slug = 'rls-free-fixture');
 begin
   if exists (select 1 from public.enrollments where user_id = other_user) then
     raise exception 'Cross-account select succeeded';
   end if;
-  update public.enrollments set status = 'enrolled' where user_id = other_user;
-  if found then raise exception 'Cross-account update succeeded'; end if;
+  begin
+    update public.enrollments set status = 'enrolled' where user_id = other_user;
+    raise exception 'Cross-account update succeeded';
+  exception when insufficient_privilege then null;
+  end;
   delete from public.enrollments where user_id = other_user;
   if found then raise exception 'Cross-account delete succeeded'; end if;
   begin
