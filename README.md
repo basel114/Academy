@@ -43,7 +43,8 @@ Paid courses are unlocked only after Kashier confirms the payment. Students can 
 2. Set each paid course's price in Egyptian pounds, for example `update public.courses set price_egp = 750 where slug = 'ai-essentials';`. A course without `price_egp` shows "enrollment opens soon".
 3. In the hosting settings add `SUPABASE_SERVICE_ROLE_KEY`, `KASHIER_MERCHANT_ID`, `KASHIER_API_KEY`, `KASHIER_SECRET_KEY` and `KASHIER_MODE` (`test` first), then rebuild.
 4. Kashier calls `https://<site>/api/payments/kashier` after each payment. The app checks the `x-kashier-signature` HMAC with the Payment API key and that the order, amount and currency match before it enrolls the student.
-5. Test with Kashier's test card `5123450000000008`, expiry `06/25`, CVV `100`, or test wallet `01010101010` (Vodafone Cash). Switch `KASHIER_MODE` to `live` with live keys only after Kashier activates the account.
+5. Test with Kashier's test card `5123450000000008`, expiry `06/25`, CVV `100`, or test wallet `01010101010` (Vodafone Cash). Switch `KASHIER_MODE` to `live` with live keys only after Kashier activates the account. In test mode only admins see the pay button, because the test card is public and would unlock a paid course for free.
+6. Create the Kashier secret key with the **Payment sessions: Write** permission and add the hosting server's outbound IPv4 address to its allow-list.
 
 InstaPay and wallets appear in the hosted checkout only when they are enabled on the Kashier account.
 
