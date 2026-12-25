@@ -10,6 +10,7 @@ import { getLocale } from "@/lib/i18n";
 import { formatEgp, formatPrice, messages } from "@/lib/messages";
 import { currentUser, supabase } from "@/lib/supabase/server";
 import { kashierConfig } from "@/lib/payments/kashier";
+import { isAdmin } from "@/lib/admin";
 import { JsonLd, courseNode } from "@/components/JsonLd";
 import type { Metadata as PageMetadata } from "next";
 
@@ -39,7 +40,9 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
     : null;
   const free = Number(course.price) === 0;
   const priceEgp = Number(course.price_egp);
-  const payable = !free && priceEgp > 0 && !!kashierConfig() && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const kashier = kashierConfig();
+  // In test mode only admins can check out, so nobody unlocks a paid course with Kashier's public test card.
+  const payable = !free && priceEgp > 0 && !!kashier && !!process.env.SUPABASE_SERVICE_ROLE_KEY && (kashier.live || await isAdmin());
   const storedUrls = new Map((signed?.data ?? []).flatMap(item => item.path && item.signedUrl ? [[item.path, item.signedUrl] as const] : []));
   return <section className="wrap section page">
     <JsonLd data={{ "@context": "https://schema.org", ...courseNode(course) }}/>

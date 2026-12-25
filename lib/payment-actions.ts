@@ -5,6 +5,7 @@ import { currentUser } from "./supabase/server";
 import { adminClient } from "./supabase/admin";
 import { createKashierSession, kashierConfig } from "./payments/kashier";
 import { getLocale } from "./i18n";
+import { isAdmin } from "./admin";
 import type { ActionState } from "./action-state";
 
 async function siteOrigin() {
@@ -27,7 +28,10 @@ export async function startPayment(slug: string): Promise<ActionState> {
   if (!user) redirect(`/login?next=${encodeURIComponent(path)}`);
   const admin = adminClient();
   const origin = await siteOrigin();
-  if (!admin || !kashierConfig() || !origin || !user.email) return { error: "paymentsOff" };
+  const kashier = kashierConfig();
+  if (!admin || !kashier || !origin || !user.email) return { error: "paymentsOff" };
+  // Test mode is for admins only: Kashier's test card is public and would unlock the course for free.
+  if (!kashier.live && !await isAdmin()) return { error: "paymentsOff" };
 
   const { data: course, error } = await admin.from("courses").select("id, title, price, price_egp").eq("slug", slug).maybeSingle();
   if (error || !course) return { error: "error" };

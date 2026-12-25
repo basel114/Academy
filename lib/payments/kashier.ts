@@ -71,7 +71,10 @@ export function validKashierSignature(body: KashierWebhook, header: string | nul
   const config = kashierConfig();
   const data = body.data;
   if (!config || !data || !Array.isArray(data.signatureKeys) || !header) return false;
-  const payload = [...data.signatureKeys].sort()
+  // Every field the webhook acts on must be covered by the signature.
+  const keys = data.signatureKeys;
+  if (!["amount", "currency", "merchantOrderId", "status"].every(key => keys.includes(key))) return false;
+  const payload = [...keys].sort()
     .map(key => `${key}=${encodeURIComponent(String(data[key] ?? ""))}`)
     .join("&");
   const expected = Buffer.from(createHmac("sha256", config.apiKey).update(payload).digest("hex"));

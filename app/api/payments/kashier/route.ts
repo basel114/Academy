@@ -27,7 +27,13 @@ export async function POST(request: Request) {
     .select("id, user_id, course_id, amount, currency, status").eq("id", paymentId).maybeSingle();
   if (error) return new Response(null, { status: 500 });
   if (!payment) return new Response(null, { status: 200 });
-  if (payment.status === "paid") return new Response(null, { status: 409 });
+  const enroll = () => admin.from("enrollments")
+    .upsert({ user_id: payment.user_id, course_id: payment.course_id }, { onConflict: "user_id,course_id", ignoreDuplicates: true });
+  if (payment.status === "paid") {
+    // A retry after the enrollment write failed must still unlock the course.
+    const { error: retryError } = await enroll();
+    return new Response(null, { status: retryError ? 500 : 409 });
+  }
 
   const status = String(data.status ?? "").toUpperCase();
   const transactionId = data.transactionId ? String(data.transactionId) : null;
@@ -49,8 +55,7 @@ export async function POST(request: Request) {
     .update({ status: "paid", paid_at: new Date().toISOString(), provider_transaction_id: transactionId, method })
     .eq("id", payment.id).in("status", ["pending", "failed"]);
   if (updateError) return new Response(null, { status: 500 });
-  const { error: enrollError } = await admin.from("enrollments")
-    .upsert({ user_id: payment.user_id, course_id: payment.course_id }, { onConflict: "user_id,course_id", ignoreDuplicates: true });
+  const { error: enrollError } = await enroll();
   if (enrollError) return new Response(null, { status: 500 });
   return new Response(null, { status: 200 });
 }
