@@ -4,6 +4,8 @@ import Link from "next/link";
 import { authenticate, logout } from "@/lib/auth-actions";
 import { bookCourse, cancelCourse } from "@/lib/enrollment-actions";
 import { startPayment } from "@/lib/payment-actions";
+import { startManualPayment, uploadReceipt } from "@/lib/manual-payment-actions";
+import type { ManualMethod } from "@/lib/payments/transfer";
 import { messages, type Locale } from "@/lib/messages";
 import type { ActionState } from "@/lib/action-state";
 
@@ -30,16 +32,43 @@ export function AuthForm({ mode, locale, next, initial }: {
   </form>;
 }
 
-export function Booking({ slug, enrolled, locale, mode }: { slug: string; enrolled: boolean; locale: Locale; mode: "free" | "pay" | "closed" }) {
+export function Booking({ slug, enrolled, locale, mode, manual = [] }: {
+  slug: string; enrolled: boolean; locale: Locale; mode: "free" | "pay" | "closed"; manual?: ManualMethod[];
+}) {
   const t = messages[locale];
   const [state, action, pending] = useActionState((mode === "pay" ? startPayment : bookCourse).bind(null, slug), {});
-  return <>
-    {enrolled || state.notice
-      ? <Link className="button primary" href="/my-courses">{t.booked}</Link>
-      : mode === "closed" ? null
-      : <form action={action}><button className="button primary w-full" disabled={pending}>{pending ? t.loading : mode === "pay" ? t.payNow : t.book}</button></form>}
+  if (enrolled || state.notice) return <>
+    <Link className="button primary" href="/my-courses">{t.booked}</Link>
     <div className={state.notice ? "toast" : ""}><Feedback state={state} locale={locale}/></div>
   </>;
+  return <>
+    {mode !== "closed" && <form action={action}><button className="button primary w-full" disabled={pending}>{pending ? t.loading : mode === "pay" ? t.payNow : t.book}</button></form>}
+    {mode !== "free" && manual.map(method => <ManualPayButton key={method} slug={slug} method={method} locale={locale} primary={mode === "closed" && method === manual[0]}/>)}
+    <Feedback state={state} locale={locale}/>
+  </>;
+}
+
+function ManualPayButton({ slug, method, locale, primary }: { slug: string; method: ManualMethod; locale: Locale; primary: boolean }) {
+  const t = messages[locale];
+  const [state, action, pending] = useActionState(startManualPayment.bind(null, slug, method), {});
+  return <form action={action} className="stack">
+    <button className={`button ${primary ? "primary" : "outline"} w-full`} disabled={pending}>{pending ? t.loading : method === "instapay" ? t.payInstapay : t.payWallet}</button>
+    <Feedback state={state} locale={locale}/>
+  </form>;
+}
+
+export function ReceiptForm({ paymentId, replacing, locale }: { paymentId: string; replacing: boolean; locale: Locale }) {
+  const t = messages[locale];
+  const [state, action, pending] = useActionState(uploadReceipt.bind(null, paymentId), {});
+  return <form action={action} className="stack receipt-form">
+    <label>{replacing ? t.receiptReplace : t.receiptLabel}
+      <input name="receipt" type="file" required accept="image/jpeg,image/png,image/webp,application/pdf"/>
+      <small>{t.receiptHint}</small>
+    </label>
+    <label>{t.receiptRef}<input name="ref" maxLength={100} dir="auto"/></label>
+    <Feedback state={state} locale={locale}/>
+    <button className="button primary" disabled={pending}>{pending ? t.loading : t.receiptSend}</button>
+  </form>;
 }
 
 export function CancelBooking({ id, locale }: { id: string; locale: Locale }) {
