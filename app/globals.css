@@ -192,3 +192,17 @@ input, select { width: 100%; min-height: 46px; border: 1px solid var(--line); bo
 .admin-table table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .admin-table th, .admin-table td { padding: .6rem .8rem; text-align: start; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .admin-table tr:last-child td { border-bottom: 0; }
+.manual-pay { max-width: 560px; background: var(--paper); border: 1px solid var(--line); border-radius: 15px; padding: clamp(1rem, 4vw, 1.5rem); }
+.manual-pay svg { display: inline; vertical-align: -3px; color: var(--link); }
+.transfer-details { border: 1px solid var(--line); border-radius: 12px; }
+.transfer-details > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; padding: .7rem .9rem; border-bottom: 1px solid var(--line); }
+.transfer-details > div:last-child { border-bottom: 0; }
+.transfer-details dt { color: var(--muted); font-size: .9rem; }
+.transfer-details dd { display: grid; justify-items: end; font-weight: 700; overflow-wrap: anywhere; }
+.transfer-details small, .receipt-form small { color: var(--muted); font-weight: 500; font-size: .8rem; }
+.receipt-form label { display: grid; gap: .35rem; font-size: .9rem; font-weight: 700; }
+.receipt-form input[type="file"] { padding: .45rem; }
+.admin-review form { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.admin-review input { min-height: 38px; width: 200px; }
+.admin-review .button { min-height: 38px; padding: .4rem .8rem; }
+.pending-payments { margin-bottom: 1.5rem; }

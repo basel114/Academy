@@ -48,6 +48,16 @@ Paid courses are unlocked only after Kashier confirms the payment. Students can 
 
 InstaPay and wallets appear in the hosted checkout only when they are enabled on the Kashier account.
 
+## Manual InstaPay and mobile wallet payments
+
+Without Kashier, students can pay by InstaPay or a mobile wallet and upload a photo of the transfer. The course unlocks only after an admin confirms the transfer in `/admin`.
+
+1. Run [the manual payments migration](supabase/migrations/202612280001_manual_payments.sql) once in the Supabase SQL editor. It lets `payments` hold InstaPay and wallet payments with a receipt and adds the private `payment-receipts` storage bucket.
+2. In the hosting settings add `PAY_INSTAPAY_ADDRESS` (and optionally `PAY_INSTAPAY_LINK`, an `https://ipn.eg/...` link), `PAY_WALLET_NUMBER` and `PAY_ACCOUNT_NAME`, then rebuild. Each method shows on paid course pages only when its detail is set, and only with `SUPABASE_SERVICE_ROLE_KEY`.
+3. The student picks a method, transfers the exact amount with the `BA-…` code in the transfer note, and uploads the receipt at `/payments/manual/<id>`. `/admin` lists receipts waiting for review with a 30-minute link to each one. **Confirm and unlock** enrolls the student; **Reject** sends them a note and lets them upload again.
+
+Receipts can show names and phone numbers, so the bucket has no public access and no storage policies: only the server reads and writes it.
+
 ## Admin
 
 There is no admin sign-up. An admin is a normal account whose profile has `role = 'admin'`. Create and confirm the account on the site, then run once in the SQL editor:

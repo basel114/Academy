@@ -11,6 +11,7 @@ import { formatEgp, formatPrice, messages } from "@/lib/messages";
 import { currentUser, supabase } from "@/lib/supabase/server";
 import { kashierConfig } from "@/lib/payments/kashier";
 import { isAdmin } from "@/lib/admin";
+import { manualMethods } from "@/lib/payments/transfer";
 import { JsonLd, courseNode } from "@/components/JsonLd";
 import type { Metadata as PageMetadata } from "next";
 
@@ -43,6 +44,8 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
   const kashier = kashierConfig();
   // In test mode only admins can check out, so nobody unlocks a paid course with Kashier's public test card.
   const payable = !free && priceEgp > 0 && !!kashier && !!process.env.SUPABASE_SERVICE_ROLE_KEY && (kashier.live || await isAdmin());
+  const manual = !free && priceEgp > 0 ? manualMethods() : [];
+  const help = free ? t.demo : payable ? (manual.length ? `${t.payMethods} ${t.payManualAlso}` : t.payMethods) : manual.length ? t.payManualHelp : t.paymentsSoon;
   const storedUrls = new Map((signed?.data ?? []).flatMap(item => item.path && item.signedUrl ? [[item.path, item.signedUrl] as const] : []));
   return <section className="wrap section page">
     <JsonLd data={{ "@context": "https://schema.org", ...courseNode(course) }}/>
@@ -88,7 +91,7 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
           <p className="lesson-more">{t.moreModules}</p>
         </div>}
       </div>
-      <aside className="booking-card"><Cover course={course} priority/><div className="stack booking-body"><strong className="price">{priceEgp > 0 ? formatEgp(priceEgp, locale) : formatPrice(course.price, locale)}</strong><p>{free ? t.demo : payable ? t.payMethods : t.paymentsSoon}</p><Booking slug={slug} enrolled={!!enrollment?.data} locale={locale} mode={free ? "free" : payable ? "pay" : "closed"}/></div></aside>
+      <aside className="booking-card"><Cover course={course} priority/><div className="stack booking-body"><strong className="price">{priceEgp > 0 ? formatEgp(priceEgp, locale) : formatPrice(course.price, locale)}</strong><p>{help}</p><Booking slug={slug} enrolled={!!enrollment?.data} locale={locale} mode={free ? "free" : payable ? "pay" : "closed"} manual={manual}/></div></aside>
     </div>
   </section>;
 }
