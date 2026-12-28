@@ -1,0 +1,167 @@
+{
+  "categories": [
+    {
+      "id": "ai",
+      "name": "AI & AI Tools",
+      "name_ar": "الذكاء الاصطناعي وأدواته"
+    },
+    {
+      "id": "programming",
+      "name": "Programming",
+      "name_ar": "البرمجة"
+    }
+  ],
+  "courses": [
+    {
+      "slug": "ai-essentials",
+      "title": "AI Tools for Everyday Work",
+      "title_ar": "أدوات الذكاء الاصطناعي للعمل اليومي",
+      "instructor_name": "Basel",
+      "instructor_name_ar": "باسل",
+      "duration_hours": 6,
+      "price": 39,
+      "description": "Use AI assistants like ChatGPT, Claude and Gemini to write faster, research smarter, handle documents and data, and create visuals. No technical background needed.",
+      "description_ar": "استخدم مساعدات الذكاء الاصطناعي مثل ChatGPT أو Claude أو Gemini لتكتب أسرع وتبحث بذكاء أكبر وتتعامل مع المستندات والبيانات وتصنع الصور، دون الحاجة إلى أي خلفية تقنية.",
+      "curriculum": [
+        "Module 1: Getting started with AI assistants",
+        "Module 2: Writing and communication",
+        "Module 3: Research and thinking",
+        "Module 4: Documents, spreadsheets and data",
+        "Module 5: Visuals and media",
+        "Module 6: Automation and daily habits"
+      ],
+      "curriculum_ar": [
+        "الوحدة 1: البداية مع مساعدات الذكاء الاصطناعي",
+        "الوحدة 2: الكتابة والتواصل",
+        "الوحدة 3: البحث والتفكير",
+        "الوحدة 4: المستندات والجداول والبيانات",
+        "الوحدة 5: الصور والوسائط",
+        "الوحدة 6: الأتمتة والعادات اليومية"
+      ],
+      "category_id": "ai",
+      "level": "beginner",
+      "cover_image": "/covers/ai-essentials.jpg",
+      "is_featured": true
+    },
+    {
+      "slug": "prompt-design",
+      "title": "Practical Prompt Design",
+      "title_ar": "تصميم الأوامر بفعالية",
+      "instructor_name": "Basel",
+      "instructor_name_ar": "باسل",
+      "duration_hours": 8,
+      "price": 49,
+      "description": "Write structured, reusable prompts that give consistent results, and build a tested prompt library for your own work.",
+      "description_ar": "اكتب أوامر منظّمة قابلة لإعادة الاستخدام تعطيك نتائج ثابتة، وابنِ مكتبة أوامر مجرّبة لعملك.",
+      "curriculum": [
+        "Task framing",
+        "Examples and context",
+        "Structured outputs",
+        "Evaluation and iteration",
+        "Final project: a tested library of 15 prompts"
+      ],
+      "curriculum_ar": [
+        "تحديد المهمة",
+        "الأمثلة والسياق",
+        "المخرجات المنظمة",
+        "التقييم والتحسين",
+        "المشروع النهائي: مكتبة من 15 أمرًا مجرّبًا"
+      ],
+      "category_id": "ai",
+      "level": "intermediate",
+      "cover_image": "/covers/prompt-design.jpg",
+      "is_featured": true
+    },
+    {
+      "slug": "python-foundations",
+      "title": "Python Foundations",
+      "title_ar": "أساسيات بايثون",
+      "instructor_name": "Basel",
+      "instructor_name_ar": "باسل",
+      "duration_hours": 12,
+      "price": 59,
+      "description": "Start from zero and write real Python scripts: variables, loops, functions, files and APIs.",
+      "description_ar": "ابدأ من الصفر واكتب سكربتات بايثون حقيقية: المتغيرات والحلقات والدوال والملفات وواجهات API.",
+      "curriculum": [
+        "Variables and types",
+        "Loops and conditions",
+        "Functions",
+        "Working with files",
+        "Calling a public API",
+        "Final project: a script that organizes your files"
+      ],
+      "curriculum_ar": [
+        "المتغيرات والأنواع",
+        "الحلقات والشروط",
+        "الدوال",
+        "التعامل مع الملفات",
+        "استدعاء واجهة API عامة",
+        "المشروع النهائي: سكربت يرتّب ملفاتك تلقائيًا"
+      ],
+      "category_id": "programming",
+      "level": "beginner",
+      "cover_image": "/covers/python-foundations.jpg",
+      "is_featured": true
+    },
+    {
+      "slug": "typescript-workshop",
+      "title": "TypeScript in Practice",
+      "title_ar": "تايب سكريبت عمليًا",
+      "instructor_name": "Basel",
+      "instructor_name_ar": "باسل",
+      "duration_hours": 10,
+      "price": 69,
+      "description": "Build type-safe apps with TypeScript in real projects and catch bugs before your users do.",
+      "description_ar": "ابنِ تطبيقات آمنة الأنواع بتايب سكريبت في مشاريع حقيقية، واكتشف الأخطاء قبل أن يصل إليها المستخدمون.",
+      "curriculum": [
+        "Type narrowing",
+        "Interfaces",
+        "Generics",
+        "Typing an API client",
+        "Final project: a typed to-do web app"
+      ],
+      "curriculum_ar": [
+        "تضييق الأنواع",
+        "الواجهات",
+        "الأنواع العامة",
+        "تعريف أنواع عميل الواجهة",
+        "المشروع النهائي: تطبيق مهام مكتوب بتايب سكريبت"
+      ],
+      "category_id": "programming",
+      "level": "intermediate",
+      "cover_image": "/covers/typescript-workshop.jpg",
+      "is_featured": false
+    },
+    {
+      "slug": "ai-apps",
+      "title": "Building Apps with AI APIs",
+      "title_ar": "بناء تطبيقات بالذكاء الاصطناعي",
+      "instructor_name": "Basel",
+      "instructor_name_ar": "باسل",
+      "duration_hours": 14,
+      "price": 79,
+      "description": "Call AI models from your own code and ship a real app: chat, structured data, tools, your own documents and agents, in Python and TypeScript.",
+      "description_ar": "استدعِ نماذج الذكاء الاصطناعي من كودك وابنِ تطبيقًا حقيقيًا: محادثة وبيانات منظمة وأدوات ومستنداتك ووكلاء، ببايثون وتايب سكريبت.",
+      "curriculum": [
+        "Getting started with AI APIs",
+        "Conversations in code",
+        "Structured outputs and tools",
+        "Apps on your own data",
+        "Agents and production",
+        "Final project: ship an AI app"
+      ],
+      "curriculum_ar": [
+        "البداية مع واجهات الذكاء الاصطناعي",
+        "المحادثة في الكود",
+        "بيانات منظمة وأدوات",
+        "تطبيقات على بياناتك",
+        "الوكلاء والإنتاج",
+        "المشروع النهائي: انشر تطبيق ذكاء اصطناعي"
+      ],
+      "category_id": "ai",
+      "level": "intermediate",
+      "cover_image": "/covers/ai.svg",
+      "is_featured": false
+    }
+  ]
+}

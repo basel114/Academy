@@ -1,84 +1,74 @@
-# Samen Learning — multilingual learning & library MVP
+# Basel Academy
 
-An App Router + TypeScript + Tailwind CSS foundation for Arabic, Dutch and English learning. The app includes localized routes, an accessible responsive demo catalog, course and book details, account flows designed for Supabase SSR, database migrations with RLS, and fictional seed records.
+Basel Academy is a bilingual course catalog and demo booking site. It uses Next.js App Router, TypeScript, Tailwind CSS, and Supabase Auth and PostgreSQL.
 
-## Architecture
+## Set up the project
 
-- `src/app/[locale]`: localized pages. `ar` is RTL; `nl` and `en` are LTR.
-- `src/i18n`: lightweight locale context, localized links and message lookup.
-- `src/lib/demo.ts`: clearly fictional local catalog used without credentials.
-- `src/lib/supabase/server.ts`: cookie-based SSR client; returns `null` when unconfigured.
-- `src/app/[locale]/courses`: published Supabase course catalog and lesson pages.
-- `src/app/[locale]/dashboard`: enrolled-course list with persisted lesson progress.
-- `src/app/api/library/[bookSlug]/download`: authenticated, entitlement-checked, short-lived private download link.
-- `src/components/book-file-upload.tsx`: admin-only PDF/EPUB upload through Supabase Storage RLS.
-- `supabase/migrations`: PostgreSQL schema, triggers, indexes, RLS, private storage bucket.
-- `supabase/seed.sql`: fictional, multilingual catalog records.
+1. Install Node.js 22 or newer and run `npm install`.
+2. Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_SUPABASE_URL` to the project URL and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to the Supabase publishable or legacy anon key.
+3. In the Supabase SQL editor, run [the migration](supabase/migrations/202611190001_academy.sql) once, then [the seed](supabase/seed.sql). The seed can be rerun. It adds six categories and twelve bilingual courses.
+4. In Supabase **Authentication → URL Configuration**, set **Site URL** to `http://localhost:3000` for local development. Add `http://localhost:3000/auth/confirm**` to **Redirect URLs** so both the confirmation and recovery callback query strings are accepted. Use the corresponding HTTPS URLs for deployed environments.
+5. Enable the email/password provider. If email confirmation is enabled, the default Supabase emails work with the browser that requested the email. To support opening emails in another browser, use the optional templates below. Configure SMTP in Supabase if your recipients or volume exceed the project's built-in email sender limits.
+6. Run `npm run dev` and open [localhost:3000](http://localhost:3000).
 
-## Local development
+The bundled catalog works without Supabase credentials. Account creation and bookings require a configured project. Course prices are illustrative and bookings do not collect payment. Cancelling removes the booking and permits a new booking later.
 
-Requires Node.js 20.9 or newer and npm.
+## Optional email templates for cross-browser links
 
-```sh
-npm install
-Copy-Item .env.example .env.local
-npm run dev
+Under **Authentication → Emails**, replace the link in the **Confirm signup** template with:
+
+```html
+<a href="{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=email">Confirm your email</a>
 ```
 
-Open `http://localhost:3000/en` (or `/ar`, `/nl`). In PowerShell, `Copy-Item` is the environment-file copy command. The public course and book catalog works in demo mode without a Supabase account. Authentication, persisted newsletter subscriptions, student dashboard data and admin access require a Supabase project.
+Replace the link in **Reset password** with:
 
-## Connect Supabase
-
-1. Create a free Supabase project and copy its Project URL and publishable/anon key into `.env.local` as `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-2. Install the Supabase CLI and run `supabase login`, `supabase link --project-ref <your-project-ref>`, then `supabase db push`.
-3. Paste `supabase/seed.sql` into the project's SQL Editor to add fictional demo catalog records.
-4. Configure Auth email confirmation and redirect URLs for `http://localhost:3000/**` in Supabase Auth settings.
-5. Set `NEXT_PUBLIC_SITE_URL` to the deployed site URL before password-reset use.
-6. To bootstrap the first administrator, create and verify your own account, then run this once in the Supabase SQL Editor with your account email substituted:
-
-   ```sql
-   update public.profiles
-   set role = 'admin'
-   where id = (select id from auth.users where email = 'you@example.com');
-   ```
-
-   The database trigger permits role bootstrap from the trusted SQL Editor (where `auth.uid()` is null); authenticated app users cannot change their own role.
-
-Never add a Supabase service-role/secret key to a `NEXT_PUBLIC_` variable or browser code. The starter schema protects roles from self-promotion and allows free enrollment through a database policy and paid enrollment only through a trusted server-side payment webhook.
-
-For payment testing, set `STRIPE_SECRET_KEY` and/or `MOLLIE_API_KEY` using the providers' test credentials. Set `STRIPE_WEBHOOK_SECRET` from the Stripe webhook endpoint configured for `/api/payments/webhook/stripe`. Set `SUPABASE_SERVICE_ROLE_KEY` only on the server so verified webhook handlers can record provider-confirmed state. Mollie payments post to `/api/payments/webhook/mollie`; local webhook testing requires a public HTTPS tunnel because Mollie cannot call localhost. Checkout returns only a pending order; access is granted after an authenticated provider status check. iDEAL availability depends on the connected provider account and merchant setup.
-
-## Vercel
-
-Import this repository into Vercel, select the Next.js preset, set the public Supabase URL/key and site URL in project settings, then deploy. Add server-only service/payment keys only when configuring the associated webhook or checkout. Apply the same migration and seed steps to the linked Supabase project. No public deployment has been made by this project.
-
-## Hostinger
-
-See [HOSTINGER_AR.md](HOSTINGER_AR.md) for the Arabic deployment guide. This project requires Node.js server hosting for Next.js; static PHP hosting alone is not sufficient.
-
-## Functional status
-
-**Working locally:** localized route handling and language switcher, RTL rendering for Arabic, responsive home/catalog/detail pages, fictional sample courses/books, accessible sign-in/register/forgot-password/reset forms, metadata, and server-side Supabase auth calls when configured.
-
-**Needs Supabase credentials/configuration:** account creation, login, reset email, role-backed dashboard, database catalog, newsletter persistence, course enrollment/progress, admin content, and private book storage. Missing credentials do not create fake success.
-
-**Available for configured admins:** create and publish course and book records; add lessons with localized title/body, ordering, duration, preview flag, and allowlisted YouTube/Vimeo links; upload PDF/EPUB files into private Supabase Storage; create articles in all three languages. Course and book records currently save the selected locale only; editing existing records and translation management remain incomplete.
-
-**Working for configured users:** students can enroll in published free courses, view authorized lessons, play allowlisted external video embeds, mark lessons complete, and see progress in their dashboard. Book files are private; the download endpoint checks login and verified purchase status for paid books before issuing a 60-second signed URL. When payment keys and the service key are configured, paid book access is granted only after a provider-verified webhook writes a paid purchase.
-
-Administrators can create live courses and schedule sessions with Europe/Amsterdam time conversion, capacity, cancellation deadlines, and a private meeting link. Student booking uses a transaction-locked database function to prevent overselling; paid-course sessions require a verified paid purchase. The meeting link is stored separately and returned only to an administrator or a student with an active booking. Admins can record attendance after a session.
-
-Paid books and courses can start Stripe Checkout or Mollie hosted payments when their server keys are configured. The app creates a pending purchase from the database price, uses an idempotency key, and verifies webhook notifications against the provider's API before marking orders paid. Course enrollments are created only after that verified transition. Students can request refunds; admin approval sends a full refund request to the provider, and order access is revoked only when the provider confirms completion. Pending refunds can be checked again from the admin dashboard. Payment keys are optional; checkout stays unavailable when they are missing.
-
-**Not implemented yet:** complete admin CRUD, translation editing for existing course/book records, contact form delivery, newsletter confirmation/unsubscribe, rate limiting, structured data, automatic refund-status webhooks, and complete translations of every interface string. No Stripe/Mollie credentials are configured in this workspace, so provider checkout, refund, and webhook flows have not been exercised end-to-end. Video embeds do not prevent recording or downloading.
-
-## Commands
-
-```sh
-npm run dev
-npm run lint
-npm run typecheck
-npm run build
+```html
+<a href="{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=recovery">Reset your password</a>
 ```
 
-This workspace started empty, so there was no existing Git repository or app configuration to preserve.
+Both URLs supplied by the app contain an initial query parameter. Configure the redirect allowlist before sending emails so Supabase accepts those URLs.
+
+## Verify
+
+- Run `npm run lint`, `npm run typecheck`, and `npm run build`.
+- Run [the rollback-only isolation test](supabase/tests/enrollment_rls.sql) in the SQL editor as the database owner after applying the migration and seed. It verifies own-row access, duplicate rejection, profile creation, cross-account read/write isolation, and cancellation.
+- Create an account, confirm the email if required, log in, browse and book a course, check My Courses, cancel the booking, then log out. Open a course while logged out and select **Book this course** to check the return path after login.
+
+## Online payments (Kashier)
+
+Paid courses are unlocked only after Kashier confirms the payment. Students can still book free courses (price 0) themselves.
+
+1. Run [the payments migration](supabase/migrations/202612230001_payments.sql) once in the Supabase SQL editor. It adds `courses.price_egp`, a `payments` table, an admin role on `profiles`, and stops students from enrolling in paid courses without paying.
+2. Set each paid course's price in Egyptian pounds, for example `update public.courses set price_egp = 750 where slug = 'ai-essentials';`. A course without `price_egp` shows "enrollment opens soon".
+3. In the hosting settings add `SUPABASE_SERVICE_ROLE_KEY`, `KASHIER_MERCHANT_ID`, `KASHIER_API_KEY`, `KASHIER_SECRET_KEY` and `KASHIER_MODE` (`test` first), then rebuild.
+4. Kashier calls `https://<site>/api/payments/kashier` after each payment. The app checks the `x-kashier-signature` HMAC with the Payment API key and that the order, amount and currency match before it enrolls the student.
+5. Test with Kashier's test card `5123450000000008`, expiry `06/25`, CVV `100`, or test wallet `01010101010` (Vodafone Cash). Switch `KASHIER_MODE` to `live` with live keys only after Kashier activates the account. In test mode only admins see the pay button, because the test card is public and would unlock a paid course for free.
+6. Create the Kashier secret key with the **Payment sessions: Write** permission and add the hosting server's outbound IPv4 address to its allow-list.
+
+InstaPay and wallets appear in the hosted checkout only when they are enabled on the Kashier account.
+
+## Manual InstaPay and mobile wallet payments
+
+Without Kashier, students can pay by InstaPay or a mobile wallet and upload a photo of the transfer. The course unlocks only after an admin confirms the transfer in `/admin`.
+
+1. Run [the manual payments migration](supabase/migrations/202612280001_manual_payments.sql) once in the Supabase SQL editor. It lets `payments` hold InstaPay and wallet payments with a receipt and adds the private `payment-receipts` storage bucket.
+2. In the hosting settings add `PAY_INSTAPAY_ADDRESS` (and optionally `PAY_INSTAPAY_LINK`, an `https://ipn.eg/...` link), `PAY_WALLET_NUMBER` and `PAY_ACCOUNT_NAME`, then rebuild. Each method shows on paid course pages only when its detail is set, and only with `SUPABASE_SERVICE_ROLE_KEY`.
+3. The student picks a method, transfers the exact amount with the `BA-…` code in the transfer note, and uploads the receipt at `/payments/manual/<id>`. `/admin` lists receipts waiting for review with a 30-minute link to each one. **Confirm and unlock** enrolls the student; **Reject** sends them a note and lets them upload again.
+
+Receipts can show names and phone numbers, so the bucket has no public access and no storage policies: only the server reads and writes it.
+
+## Admin
+
+There is no admin sign-up. An admin is a normal account whose profile has `role = 'admin'`. Create and confirm the account on the site, then run once in the SQL editor:
+
+```sql
+update public.profiles set role = 'admin'
+where id = (select id from auth.users where email = 'you@example.com');
+```
+
+Signed in as that account, open `/admin` to see students (and confirm an email by hand if the confirmation email didn't arrive), payments and enrollments. The page needs `SUPABASE_SERVICE_ROLE_KEY` on the server.
+
+## Email
+
+Supabase Auth sends the sign-up confirmation and password reset emails. Its built-in sender only delivers to the Supabase organization's team members and a few emails per hour, so set **Authentication → Emails → SMTP Settings** to the domain mailbox: host `smtp.hostinger.com`, port `465`, the mailbox address as username and sender, and its password. Then raise **Authentication → Rate Limits → emails per hour**.
