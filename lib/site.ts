@@ -5,7 +5,7 @@ export const site = {
   url: "https://baseleducate.com",
   description: "Bilingual (English and Arabic) practical online courses in AI tools and programming: AI for everyday work, prompt design, Python, TypeScript and building AI apps.",
   logo: "https://baseleducate.com/favicon.svg",
-  email: "baselosama47@gmail.com" as string,
+  email: "admin@baseleducate.com" as string,
   telephone: "+20 100 677 8835" as string,
   // Online academy based in Egypt: country only, no street address.
   address: { addressCountry: "EG" } as { streetAddress?: string; addressLocality?: string; addressRegion?: string; addressCountry?: string },
