@@ -206,3 +206,29 @@ input, select { width: 100%; min-height: 46px; border: 1px solid var(--line); bo
 .admin-review input { min-height: 38px; width: 200px; }
 .admin-review .button { min-height: 38px; padding: .4rem .8rem; }
 .pending-payments { margin-bottom: 1.5rem; }
+/* Student dashboard: stats, resume card and lesson progress */
+.dash-stats { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 1.5rem; }
+.dash-stats > div { display: grid; gap: .2rem; background: var(--paper); border: 1px solid var(--line); border-radius: 15px; padding: 1rem; }
+.dash-stats svg { color: var(--link); }
+.dash-stats strong { font-size: 1.6rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.dash-stats span { color: var(--muted); font-size: .87rem; }
+.resume-card { display: grid; gap: 1rem; align-items: center; padding: 1rem; margin-bottom: 1.5rem; background: var(--wash); border: 1px solid var(--line); border-radius: 15px; }
+.resume-card img { border-radius: 9px; }
+.resume-card h2 { font-size: 1.25rem; }
+.resume-card p { font-size: .92rem; }
+.resume-card .button, .enrollment-actions .button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; justify-self: start; }
+.enrollment-body { gap: .35rem; }
+.enrollment-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.progress { height: 8px; border-radius: 999px; background: var(--wash); overflow: hidden; border: 1px solid var(--line); }
+.progress > span { display: block; height: 100%; background: var(--success); border-radius: inherit; }
+.course-progress { display: grid; gap: .6rem; margin-block: .5rem 1rem; padding: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.course-progress .button { justify-self: start; }
+.lesson.is-next { border-color: var(--link); box-shadow: 0 0 0 2px var(--wash); }
+.lesson { scroll-margin-top: 90px; }
+.lesson-done { display: inline-flex; align-items: center; gap: .35rem; align-self: flex-start; min-height: 32px; padding: .2rem .7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: .84rem; font-weight: 700; cursor: pointer; }
+.lesson-done.is-done { color: var(--success); background: var(--wash); border-color: transparent; }
+.lesson-done:disabled { opacity: .7; cursor: progress; }
+@media (min-width: 700px) {
+  .dash-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .resume-card { grid-template-columns: minmax(160px, 260px) minmax(0, 1fr); }
+}
