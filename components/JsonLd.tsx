@@ -66,3 +66,70 @@ export const courseList = (courses: Course[]) => ({
   name: `${site.name} courses`,
   itemListElement: courses.map((course, index) => ({ "@type": "ListItem", position: index + 1, item: courseNode(course) })),
 });
+
+type PostLike = { slug: string; title: string; description: string; date: string; updated?: string; lang: string; keywords: string[]; faq?: { q: string; a: string }[] };
+
+const crumb = (items: { name: string; path: string }[]) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, item: absolute(item.path) })),
+});
+
+/** A blog index or category page: the Blog plus its posts as a list. */
+export const blogListGraph = (path: string, name: string, posts: PostLike[]) => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "@id": `${absolute("/blog")}#blog`,
+      name: `${site.name} blog`,
+      url: absolute("/blog"),
+      inLanguage: site.languages,
+      publisher: { "@id": orgId },
+    },
+    {
+      "@type": "CollectionPage",
+      name,
+      url: absolute(path),
+      isPartOf: { "@id": `${absolute("/blog")}#blog` },
+      mainEntity: { "@type": "ItemList", itemListElement: posts.map((post, index) => ({ "@type": "ListItem", position: index + 1, url: absolute(`/blog/${post.slug}`), name: post.title })) },
+    },
+  ],
+});
+
+/** One post: BlogPosting, its breadcrumb trail and, when it has one, its FAQ. */
+export const postGraph = (post: PostLike, cover: string, category?: { id: string; name: string }) => {
+  const url = absolute(`/blog/${post.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#post`,
+        headline: post.title,
+        description: post.description,
+        url,
+        mainEntityOfPage: url,
+        image: absolute(cover),
+        datePublished: post.date,
+        dateModified: post.updated ?? post.date,
+        inLanguage: post.lang,
+        keywords: post.keywords.join(", "),
+        ...(category && { articleSection: category.name }),
+        author: { "@type": "Person", name: site.founder.name, url: site.founder.url },
+        publisher: { "@id": orgId },
+        isPartOf: { "@id": `${absolute("/blog")}#blog` },
+      },
+      crumb([
+        { name: site.name, path: "/" },
+        { name: "Blog", path: "/blog" },
+        ...(category ? [{ name: category.name, path: `/blog/category/${category.id}` }] : []),
+        { name: post.title, path: `/blog/${post.slug}` },
+      ]),
+      ...(post.faq?.length ? [{
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: post.faq.map(item => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
+      }] : []),
+    ],
+  };
+};

@@ -232,3 +232,57 @@ input, select { width: 100%; min-height: 46px; border: 1px solid var(--line); bo
   .dash-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .resume-card { grid-template-columns: minmax(160px, 260px) minmax(0, 1fr); }
 }
+
+/* Blog */
+.nav-links { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
+.blog-categories { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.blog-categories a { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: .35rem .9rem; font-weight: 650; font-size: .88rem; }
+.blog-categories a:hover, .blog-categories a[aria-current="page"] { border-color: var(--link); color: var(--link); background: var(--wash); }
+.post-card { background: var(--paper); border: 1px solid var(--line); border-radius: 15px; overflow: hidden; transition: border-color .18s, box-shadow .18s; }
+.post-card:hover { border-color: var(--link); box-shadow: 0 8px 28px #17306614; }
+.post-link { display: flex; flex-direction: column; height: 100%; }
+.post-link:focus-visible { outline-offset: -4px; }
+.post-body { padding: 1.05rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+.post-body h3 { line-height: 1.35; }
+.post-body > p:not(.course-category):not(.post-meta) { font-size: .9rem; }
+.post-meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .84rem; color: var(--muted); margin-top: auto; }
+.post-meta span { display: inline-flex; align-items: center; gap: .35rem; }
+.blog-course-link { margin-top: 1.5rem; }
+.post { max-width: 1040px; margin-inline: auto; }
+.breadcrumbs { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .9rem; font-weight: 650; color: var(--muted); }
+.breadcrumbs a { color: var(--link); }
+.post-head { margin-block: 1rem 1.5rem; }
+.post-head h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
+.post-head .post-meta { margin-top: .5rem; }
+.post-cover { border-radius: 15px; margin-bottom: 2rem; }
+.post-layout { display: grid; gap: 2rem; align-items: start; }
+.post-toc { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; }
+.post-toc h2 { font-size: 1rem; margin-bottom: .5rem; }
+.post-toc ol { display: grid; gap: .35rem; font-size: .9rem; }
+.post-toc a { color: var(--link); }
+.post-content { max-width: 72ch; line-height: 1.85; font-size: 1.05rem; }
+.post-content > * + * { margin-top: 1rem; }
+.post-content h2 { margin-top: 2.2rem; font-size: clamp(1.35rem, 2.6vw, 1.75rem); scroll-margin-top: 1rem; }
+.post-content h3 { margin-top: 1.6rem; scroll-margin-top: 1rem; }
+.post-content p, .post-content li { color: var(--ink); }
+.post-content ul { list-style: disc; padding-inline-start: 1.4rem; }
+.post-content ol { list-style: decimal; padding-inline-start: 1.4rem; }
+.post-content li + li { margin-top: .35rem; }
+.post-content a { color: var(--link); text-decoration: underline; text-underline-offset: .2em; }
+.post-content blockquote { border-inline-start: 4px solid var(--blue); background: var(--wash); border-radius: 8px; padding: .8rem 1rem; }
+.post-content :not(pre) > code { background: var(--wash); border-radius: 5px; padding: .05rem .35rem; font-size: .92em; }
+.post-content pre { background: #0d1630; color: #e8eeff; border-radius: 10px; padding: 1rem; overflow-x: auto; font-size: .9rem; line-height: 1.6; text-align: left; }
+.post-faq details { border-bottom: 1px solid var(--line); padding-block: .7rem; }
+.post-faq summary { font-weight: 700; }
+.post-faq details p { margin-top: .4rem; color: var(--muted); }
+.post-cta { background: var(--wash); border: 1px solid var(--line); border-radius: 15px; padding: 1.3rem; margin-top: 2.2rem !important; }
+.post-cta h2 { margin-top: .2rem; font-size: 1.4rem; }
+.post-cta p:not(.course-category) { color: var(--muted); }
+.post-cta-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.post-author { font-size: .9rem; color: var(--muted) !important; }
+.post-related { margin-top: 3rem; }
+.post-related h2 { margin-bottom: 1.2rem; }
+@media (min-width: 980px) {
+  .post-layout:has(.post-toc) { grid-template-columns: 240px minmax(0, 1fr); }
+  .post-toc { position: sticky; top: 1rem; }
+}
