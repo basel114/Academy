@@ -153,5 +153,21 @@
   "adminRejectNote": "السبب للطالب (اختياري)",
   "adminReviewHelp": "اتأكد إن الفلوس وصلت في إنستاباي أو المحفظة قبل ما تأكد. التأكيد بيفتح الدورة للطالب.",
   "methodInstapay": "إنستاباي",
-  "methodWallet": "محفظة إلكترونية"
+  "methodWallet": "محفظة إلكترونية",
+  "lessonDone": "مكتمل",
+  "markDone": "حدّده كمكتمل",
+  "courseProgress": "تقدّمك في الدورة",
+  "lessonsDone": "{done} من {total} دروس",
+  "continueLesson": "تابع",
+  "startCourse": "ابدأ الدورة",
+  "reviewCourse": "راجع الدورة",
+  "courseComplete": "أكملت الدورة",
+  "nextLesson": "الدرس التالي",
+  "welcome": "مرحبًا بعودتك يا {name}",
+  "welcomeNoName": "مرحبًا بعودتك",
+  "continueTitle": "تابع من حيث توقفت",
+  "statCourses": "دوراتك",
+  "statLessons": "الدروس المكتملة",
+  "statHours": "ساعات التعلم (تقريبًا)",
+  "statCompleted": "الدورات المكتملة"
 }

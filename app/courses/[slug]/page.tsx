@@ -13,6 +13,8 @@ import { kashierConfig } from "@/lib/payments/kashier";
 import { isAdmin } from "@/lib/admin";
 import { manualMethods } from "@/lib/payments/transfer";
 import { JsonLd, courseNode } from "@/components/JsonLd";
+import { LessonDoneToggle, ProgressBar, TrackedVideo } from "@/components/Progress";
+import { lessonAnchor, progressFor } from "@/lib/progress";
 import type { Metadata as PageMetadata } from "next";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<PageMetadata> {
@@ -46,6 +48,11 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
   const payable = !free && priceEgp > 0 && !!kashier && !!process.env.SUPABASE_SERVICE_ROLE_KEY && (kashier.live || await isAdmin());
   const manual = !free && priceEgp > 0 ? manualMethods() : [];
   const help = free ? t.demo : payable ? (manual.length ? `${t.payMethods} ${t.payManualAlso}` : t.payMethods) : manual.length ? t.payManualHelp : t.paymentsSoon;
+  const finishedRows = enrollment?.data && client && user && course.id
+    ? (await client.from("lesson_progress").select("lesson_id").eq("user_id", user.id).eq("course_id", course.id)).data
+    : null;
+  const finished = new Set((finishedRows ?? []).map(row => row.lesson_id as string));
+  const progress = enrollment?.data && modules ? progressFor(course.slug, finished) : null;
   const storedUrls = new Map((signed?.data ?? []).flatMap(item => item.path && item.signedUrl ? [[item.path, item.signedUrl] as const] : []));
   return <section className="wrap section page">
     <JsonLd data={{ "@context": "https://schema.org", ...courseNode(course) }}/>
@@ -63,12 +70,20 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
         <div className="curriculum"><h2>{t.curriculum}</h2><ul>{(ar ? course.curriculum_ar : course.curriculum).map(item => <li key={item}><CheckCircle2 size={19} aria-hidden="true"/>{item}</li>)}</ul></div>
         {modules && <div className="lessons">
           <h2>{t.lessonsTitle}</h2>
+          {progress && <div className="course-progress">
+            <p><strong>{t.courseProgress}</strong> · {t.lessonsDone.replace("{done}", String(progress.done)).replace("{total}", String(progress.total))} · {progress.percent}%</p>
+            <ProgressBar percent={progress.percent} label={t.courseProgress}/>
+            {progress.next && <a className="button primary" href={`#${lessonAnchor(progress.next.id)}`}>{progress.done ? t.continueLesson : t.startCourse}: {progress.next.id}</a>}
+          </div>}
           {modules.map(module => <section className="lesson-module" key={module.title}>
             <h3>{ar ? module.title_ar : module.title}</h3>
             <ul className="lesson-grid">{module.lessons.map(lesson => {
               const src = !ar && lesson.video_en ? lesson.video_en : lesson.video ?? (lesson.stored_video && storedUrls.get(lesson.stored_video));
-              return <li className="lesson" key={lesson.id}>
-              {src
+              const done = finished.has(lesson.id);
+              return <li className={`lesson${progress?.next?.id === lesson.id ? " is-next" : ""}`} key={lesson.id} id={lessonAnchor(lesson.id)}>
+              {src && progress
+                ? <TrackedVideo key={`${lesson.id}-${locale}`} slug={course.slug} lessonId={lesson.id} done={done} src={src} poster={lesson.thumbnail ?? course.cover_image} label={`${t.lessonVideo} ${lesson.id}`}/>
+                : src
                 ? <video key={`${lesson.id}-${locale}`} className="lesson-video" controls preload="none" playsInline poster={lesson.thumbnail ?? course.cover_image} aria-label={`${t.lessonVideo} ${lesson.id}`}>
                     <source src={src} type="video/mp4"/>
                   </video>
@@ -76,6 +91,7 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
               <div className="lesson-body">
                 <p className="lesson-number">{lesson.id}</p>
                 <h4>{ar ? lesson.title_ar : lesson.title}</h4>
+                {progress && src && <LessonDoneToggle slug={course.slug} lessonId={lesson.id} done={done} locale={locale}/>}
                 {lesson.free
                   ? <><span className="lesson-badge">{t.freePreview}</span><div className="lesson-links">
                       <a href={lesson.free.slides} download><Download size={16} aria-hidden="true"/>{t.slidesPdf}</a>

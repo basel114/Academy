@@ -153,5 +153,21 @@
   "adminRejectNote": "Reason for the student (optional)",
   "adminReviewHelp": "Check the money arrived in InstaPay or the wallet before you confirm. Confirming unlocks the course for the student.",
   "methodInstapay": "InstaPay",
-  "methodWallet": "Mobile wallet"
+  "methodWallet": "Mobile wallet",
+  "lessonDone": "Finished",
+  "markDone": "Mark as finished",
+  "courseProgress": "Course progress",
+  "lessonsDone": "{done} of {total} lessons",
+  "continueLesson": "Continue",
+  "startCourse": "Start course",
+  "reviewCourse": "Review course",
+  "courseComplete": "Course finished",
+  "nextLesson": "Next lesson",
+  "welcome": "Welcome back, {name}",
+  "welcomeNoName": "Welcome back",
+  "continueTitle": "Continue where you left off",
+  "statCourses": "Enrolled courses",
+  "statLessons": "Lessons finished",
+  "statHours": "Learning hours (approx.)",
+  "statCompleted": "Courses finished"
 }
