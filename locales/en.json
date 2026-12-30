@@ -169,5 +169,20 @@
   "statCourses": "Enrolled courses",
   "statLessons": "Lessons finished",
   "statHours": "Learning hours (approx.)",
-  "statCompleted": "Courses finished"
+  "statCompleted": "Courses finished",
+  "blog": "Blog",
+  "blogDesc": "Practical guides on AI tools, prompt writing and programming, in Arabic and English.",
+  "blogCategories": "Blog categories",
+  "allPosts": "All articles",
+  "noPosts": "No articles here yet.",
+  "minRead": "{n} min read",
+  "toc": "In this article",
+  "faq": "Frequently asked questions",
+  "relatedCourse": "Related course",
+  "freeLesson": "Start the free lesson",
+  "viewCourse": "View the course",
+  "relatedPosts": "Read next",
+  "writtenBy": "Written by",
+  "breadcrumbs": "Breadcrumbs",
+  "readInThisLanguage": "Read this article in English"
 }

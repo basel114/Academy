@@ -24,6 +24,7 @@ ${courses.map(course => `- [${course.title}](${absolute(coursePath(course))}): $
 
 - [Home](${absolute("/")}): overview and featured courses
 - [All courses](${absolute("/courses")}): searchable catalog, filter by category
+- [Blog](${absolute("/blog")}): practical articles on AI tools, prompts and programming, in Arabic and English ([RSS](${absolute("/blog/rss.xml")}))
 - [About](${absolute("/about")}): who runs the academy
 - [Contact](${absolute("/contact")}): how to reach us
 - [Terms of use](${absolute("/terms")})
