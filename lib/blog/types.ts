@@ -27,6 +27,8 @@ export type Post = {
   keywords: string[];
   /** Image under /public; defaults to the course cover. */
   cover?: string;
+  /** Alt text for the cover image, with the focus keyword. */
+  coverAlt?: string;
   /** Slug of the same post in the other language. */
   translation?: string;
   /** Body in a small Markdown subset: ## and ### headings, paragraphs, - and 1. lists, > quotes, ``` code, **bold**, `code`, [links](/path). */

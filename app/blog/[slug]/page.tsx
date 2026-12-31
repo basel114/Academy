@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       modifiedTime: post.updated ?? post.date,
       authors: [site.founder.url],
       tags: post.keywords,
-      images: [{ url: cover, alt: post.title }],
+      images: [{ url: cover, alt: post.coverAlt ?? post.title }],
     },
     twitter: { card: "summary_large_image", title: post.title, description: post.description, images: [cover] },
   };
@@ -73,7 +73,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         <PostMeta post={post}/>
         {translation && <p><Link className="text-link" href={`/blog/${translation.slug}`} hrefLang={translation.lang} lang={translation.lang}>{messages[translation.lang].readInThisLanguage}</Link></p>}
       </header>
-      <Image src={cover} alt="" width={1200} height={600} unoptimized preload className="cover post-cover"/>
+      <Image src={cover} alt={post.coverAlt ?? ""} width={1200} height={600} unoptimized preload className="cover post-cover"/>
       <div className="post-layout">
         {headings.length > 2 && <nav className="post-toc" aria-label={t.toc}>
           <h2>{t.toc}</h2>
