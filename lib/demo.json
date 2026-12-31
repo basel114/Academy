@@ -162,6 +162,37 @@
       "level": "intermediate",
       "cover_image": "/covers/ai.svg",
       "is_featured": false
+    },
+    {
+      "slug": "vibe-coding",
+      "title": "Vibe Coding: Build Apps by Talking to AI",
+      "title_ar": "الفايب كودينج: ابنِ تطبيقات بالكلام مع الذكاء الاصطناعي",
+      "instructor_name": "Basel",
+      "instructor_name_ar": "باسل",
+      "duration_hours": 8,
+      "price": 49,
+      "description": "Build real web apps by describing them to AI tools: write a clear brief, add a database and logins, fix what breaks, keep it safe and put it live on your own domain. No coding background needed.",
+      "description_ar": "ابنِ تطبيقات ويب حقيقية بوصفها لأدوات الذكاء الاصطناعي: اكتب وصفًا واضحًا، وأضف قاعدة بيانات وتسجيل دخول، وأصلح ما يتعطل، واحمِ تطبيقك وانشره على دومينك الخاص، دون الحاجة إلى خبرة برمجية.",
+      "curriculum": [
+        "Getting started",
+        "Talking to the AI like a product owner",
+        "Building a real app",
+        "When things break",
+        "Safe and ready for real users",
+        "Final project: ship it"
+      ],
+      "curriculum_ar": [
+        "البداية",
+        "تحدّث مع الذكاء الاصطناعي كصاحب منتج",
+        "بناء تطبيق حقيقي",
+        "عندما يتعطل التطبيق",
+        "آمن وجاهز للمستخدمين",
+        "المشروع النهائي: انشره"
+      ],
+      "category_id": "ai",
+      "level": "beginner",
+      "cover_image": "/covers/vibe-coding.jpg",
+      "is_featured": true
     }
   ]
 }
