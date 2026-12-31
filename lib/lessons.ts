@@ -7,7 +7,10 @@ export type Lesson = {
   video_en?: string;
   /** Path in the private "lesson-videos" Supabase bucket, shown only to booked students. */
   stored_video?: string;
-  free?: { slides: string; worksheet: string };
+  /** Path in the private "lesson-pdfs" Supabase bucket (lecture notes), shown only to booked students. */
+  stored_pdf?: string;
+  /** Free preview downloads. `notes` is the lecture handout PDF. */
+  free?: { slides?: string; worksheet?: string; notes?: string };
 };
 
 export type LessonModule = { title: string; title_ar: string; lessons: Lesson[] };
@@ -17,6 +20,7 @@ const pd = "/lessons/prompt-design";
 const py = "/lessons/python-foundations";
 const ts = "/lessons/typescript-workshop";
 const aa = "/lessons/ai-apps";
+const vc = "/lessons/vibe-coding";
 
 export const lessonsByCourse: Record<string, LessonModule[]> = {
   "ai-essentials": [
@@ -352,6 +356,74 @@ export const lessonsByCourse: Record<string, LessonModule[]> = {
         { id: "6.2", title: "A secure API route in Next.js", title_ar: "مسار API آمن في Next.js", thumbnail: `${aa}/6-2.jpg`, stored_video: "ai-apps/6-2.mp4" },
         { id: "6.3", title: "A chat UI with streaming", title_ar: "واجهة محادثة بالـStreaming", thumbnail: `${aa}/6-3.jpg`, stored_video: "ai-apps/6-3.mp4" },
         { id: "6.4", title: "Deploy, monitor and keep it current", title_ar: "انشر التطبيق وراقبه وحدّثه", thumbnail: `${aa}/6-4.jpg`, stored_video: "ai-apps/6-4.mp4" },
+      ],
+    },
+  ],
+  "vibe-coding": [
+    {
+      title: "Module 1: Getting started",
+      title_ar: "الوحدة 1: البداية",
+      lessons: [
+        {
+          id: "1.1",
+          title: "What vibe coding is (and what it isn't)",
+          title_ar: "ما هو الفايب كودينج وما ليس هو",
+          video: `${vc}/1-1.mp4`,
+          free: { notes: "/free/vibe-coding/lecture-1-1.pdf" },
+        },
+        { id: "1.2", title: "The tools: app builders, AI editors and coding agents", title_ar: "الأدوات: منشئو التطبيقات والمحررات والوكلاء", stored_video: "vibe-coding/1-2.mp4", stored_pdf: "vibe-coding/1-2.pdf" },
+        { id: "1.3", title: "Set up your workspace", title_ar: "جهّز مساحة عملك", stored_video: "vibe-coding/1-3.mp4", stored_pdf: "vibe-coding/1-3.pdf" },
+        { id: "1.4", title: "Your first app in 15 minutes", title_ar: "أول تطبيق لك في 15 دقيقة", stored_video: "vibe-coding/1-4.mp4", stored_pdf: "vibe-coding/1-4.pdf" },
+      ],
+    },
+    {
+      title: "Module 2: Talking to the AI like a product owner",
+      title_ar: "الوحدة 2: تحدّث مع الذكاء الاصطناعي كصاحب منتج",
+      lessons: [
+        { id: "2.1", title: "Write a one-page app brief", title_ar: "اكتب وصف تطبيق في صفحة واحدة", stored_video: "vibe-coding/2-1.mp4", stored_pdf: "vibe-coding/2-1.pdf" },
+        { id: "2.2", title: "Prompts that build: screens, features and data", title_ar: "أوامر تبني: الشاشات والمزايا والبيانات", stored_video: "vibe-coding/2-2.mp4", stored_pdf: "vibe-coding/2-2.pdf" },
+        { id: "2.3", title: "Iterate in small steps", title_ar: "طوّر بخطوات صغيرة", stored_video: "vibe-coding/2-3.mp4", stored_pdf: "vibe-coding/2-3.pdf" },
+        { id: "2.4", title: "Read what the AI changed", title_ar: "اقرأ ما غيّره الذكاء الاصطناعي", stored_video: "vibe-coding/2-4.mp4", stored_pdf: "vibe-coding/2-4.pdf" },
+      ],
+    },
+    {
+      title: "Module 3: Building a real app",
+      title_ar: "الوحدة 3: بناء تطبيق حقيقي",
+      lessons: [
+        { id: "3.1", title: "Plan screens and the user flow", title_ar: "خطّط للشاشات ورحلة المستخدم", stored_video: "vibe-coding/3-1.mp4", stored_pdf: "vibe-coding/3-1.pdf" },
+        { id: "3.2", title: "Design by prompt: colors, fonts and layout", title_ar: "التصميم بالأوامر: الألوان والخطوط والتخطيط", stored_video: "vibe-coding/3-2.mp4", stored_pdf: "vibe-coding/3-2.pdf" },
+        { id: "3.3", title: "Add a database with Supabase", title_ar: "أضف قاعدة بيانات بـ Supabase", stored_video: "vibe-coding/3-3.mp4", stored_pdf: "vibe-coding/3-3.pdf" },
+        { id: "3.4", title: "Logins and user accounts", title_ar: "تسجيل الدخول وحسابات المستخدمين", stored_video: "vibe-coding/3-4.mp4", stored_pdf: "vibe-coding/3-4.pdf" },
+      ],
+    },
+    {
+      title: "Module 4: When things break",
+      title_ar: "الوحدة 4: عندما يتعطل التطبيق",
+      lessons: [
+        { id: "4.1", title: "Read errors and give the AI the right context", title_ar: "اقرأ الأخطاء وأعطِ الذكاء الاصطناعي السياق الصحيح", stored_video: "vibe-coding/4-1.mp4", stored_pdf: "vibe-coding/4-1.pdf" },
+        { id: "4.2", title: "Escape debugging loops", title_ar: "اخرج من دوامة الإصلاح", stored_video: "vibe-coding/4-2.mp4", stored_pdf: "vibe-coding/4-2.pdf" },
+        { id: "4.3", title: "Git as your undo button", title_ar: "Git زر التراجع الخاص بك", stored_video: "vibe-coding/4-3.mp4", stored_pdf: "vibe-coding/4-3.pdf" },
+        { id: "4.4", title: "Test your app like a real user", title_ar: "اختبر تطبيقك كمستخدم حقيقي", stored_video: "vibe-coding/4-4.mp4", stored_pdf: "vibe-coding/4-4.pdf" },
+      ],
+    },
+    {
+      title: "Module 5: Safe and ready for real users",
+      title_ar: "الوحدة 5: آمن وجاهز للمستخدمين",
+      lessons: [
+        { id: "5.1", title: "Secrets, API keys and environment variables", title_ar: "الأسرار ومفاتيح API ومتغيرات البيئة", stored_video: "vibe-coding/5-1.mp4", stored_pdf: "vibe-coding/5-1.pdf" },
+        { id: "5.2", title: "Security basics the AI forgets", title_ar: "أساسيات الأمان التي ينساها الذكاء الاصطناعي", stored_video: "vibe-coding/5-2.mp4", stored_pdf: "vibe-coding/5-2.pdf" },
+        { id: "5.3", title: "Speed, mobile and SEO", title_ar: "السرعة والموبايل والـ SEO", stored_video: "vibe-coding/5-3.mp4", stored_pdf: "vibe-coding/5-3.pdf" },
+        { id: "5.4", title: "Costs and limits of AI tools", title_ar: "تكلفة أدوات الذكاء الاصطناعي وحدودها", stored_video: "vibe-coding/5-4.mp4", stored_pdf: "vibe-coding/5-4.pdf" },
+      ],
+    },
+    {
+      title: "Module 6: Final project: ship it",
+      title_ar: "الوحدة 6: المشروع النهائي: انشره",
+      lessons: [
+        { id: "6.1", title: "Plan your final project", title_ar: "خطّط لمشروعك النهائي", stored_video: "vibe-coding/6-1.mp4", stored_pdf: "vibe-coding/6-1.pdf" },
+        { id: "6.2", title: "Build the core features", title_ar: "ابنِ المزايا الأساسية", stored_video: "vibe-coding/6-2.mp4", stored_pdf: "vibe-coding/6-2.pdf" },
+        { id: "6.3", title: "Deploy to a live domain", title_ar: "انشره على دومين حقيقي", stored_video: "vibe-coding/6-3.mp4", stored_pdf: "vibe-coding/6-3.pdf" },
+        { id: "6.4", title: "Launch checklist and what to learn next", title_ar: "قائمة الإطلاق وماذا تتعلم بعد ذلك", stored_video: "vibe-coding/6-4.mp4", stored_pdf: "vibe-coding/6-4.pdf" },
       ],
     },
   ],

@@ -23,7 +23,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return course ? { title: course.title, description: course.description, alternates: { canonical: `/courses/${course.slug}` } } : {};
 }
 
-const introVideos = new Set(["ai-essentials", "prompt-design", "python-foundations", "typescript-workshop", "ai-apps"]);
+// Intro video languages per course. A course without an Arabic intro shows the English one in Arabic too.
+const introVideos: Record<string, ("en" | "ar")[]> = {
+  "ai-essentials": ["en", "ar"], "prompt-design": ["en", "ar"], "python-foundations": ["en", "ar"],
+  "typescript-workshop": ["en", "ar"], "ai-apps": ["en", "ar"], "vibe-coding": ["en"],
+};
 
 export default async function CourseDetails({ params }: { params: Promise<{ slug: string }> }) {
   const [{ slug }, { courses, categories }, locale, user, client] = await Promise.all([params, getCatalog(), getLocale(), currentUser(), supabase()]);
@@ -41,6 +45,12 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
   const signed = client && storedPaths.length
     ? await client.storage.from("lesson-videos").createSignedUrls(storedPaths, 6 * 60 * 60)
     : null;
+  const storedPdfPaths = enrollment?.data && modules ? modules.flatMap(module => module.lessons.flatMap(lesson => lesson.stored_pdf ? [lesson.stored_pdf] : [])) : [];
+  const signedPdfs = client && storedPdfPaths.length
+    ? await client.storage.from("lesson-pdfs").createSignedUrls(storedPdfPaths, 6 * 60 * 60)
+    : null;
+  const intro = introVideos[course.slug];
+  const introLang = intro ? (intro.includes(locale) ? locale : intro[0]) : null;
   const free = Number(course.price) === 0;
   const priceEgp = Number(course.price_egp);
   const kashier = kashierConfig();
@@ -59,7 +69,7 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
     : null;
   const finished = new Set((finishedRows ?? []).map(row => row.lesson_id as string));
   const progress = enrollment?.data && modules ? progressFor(course.slug, finished) : null;
-  const storedUrls = new Map((signed?.data ?? []).flatMap(item => item.path && item.signedUrl ? [[item.path, item.signedUrl] as const] : []));
+  const storedUrls = new Map([...(signed?.data ?? []), ...(signedPdfs?.data ?? [])].flatMap(item => item.path && item.signedUrl ? [[item.path, item.signedUrl] as const] : []));
   return <section className="wrap section page">
     <JsonLd data={{ "@context": "https://schema.org", ...courseNode(course) }}/>
     <Link href="/courses" className="text-link">{t.courses}</Link>
@@ -70,8 +80,8 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
         <p className="intro">{ar ? course.description_ar : course.description}</p>
         <p className="instructor"><strong>{t.instructor}</strong> · {ar ? course.instructor_name_ar : course.instructor_name}</p>
         <Metadata course={course} locale={locale}/>
-        {introVideos.has(course.slug) && <video key={locale} className="intro-video" controls preload="metadata" playsInline poster={course.cover_image} aria-label={t.introVideo}>
-          <source src={`/intro/${course.slug}-${ar ? "ar" : "en"}.mp4`} type="video/mp4"/>
+        {introLang && <video key={locale} className="intro-video" controls preload="metadata" playsInline poster={course.cover_image} aria-label={t.introVideo}>
+          <source src={`/intro/${course.slug}-${introLang}.mp4`} type="video/mp4"/>
         </video>}
         <div className="curriculum"><h2>{t.curriculum}</h2><ul>{(ar ? course.curriculum_ar : course.curriculum).map(item => <li key={item}><CheckCircle2 size={19} aria-hidden="true"/>{item}</li>)}</ul></div>
         {modules && <div className="lessons">
@@ -86,6 +96,7 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
             <ul className="lesson-grid">{module.lessons.map(lesson => {
               const src = !ar && lesson.video_en ? lesson.video_en : lesson.video ?? (lesson.stored_video && storedUrls.get(lesson.stored_video));
               const done = finished.has(lesson.id);
+              const notesUrl = lesson.stored_pdf ? storedUrls.get(lesson.stored_pdf) : undefined;
               return <li className={`lesson${progress?.next?.id === lesson.id ? " is-next" : ""}`} key={lesson.id} id={lessonAnchor(lesson.id)}>
               {src && progress
                 ? <TrackedVideo key={`${lesson.id}-${locale}`} slug={course.slug} lessonId={lesson.id} done={done} src={src} poster={lesson.thumbnail ?? course.cover_image} label={`${t.lessonVideo} ${lesson.id}`}/>
@@ -100,11 +111,12 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
                 {progress && src && <LessonDoneToggle slug={course.slug} lessonId={lesson.id} done={done} locale={locale}/>}
                 {lesson.free
                   ? <><span className="lesson-badge">{t.freePreview}</span><div className="lesson-links">
-                      <a href={lesson.free.slides} download><Download size={16} aria-hidden="true"/>{t.slidesPdf}</a>
-                      <a href={lesson.free.worksheet} download><Download size={16} aria-hidden="true"/>{t.worksheetPdf}</a>
+                      {lesson.free.notes && <a href={lesson.free.notes} download><Download size={16} aria-hidden="true"/>{t.lectureNotesPdf}</a>}
+                      {lesson.free.slides && <a href={lesson.free.slides} download><Download size={16} aria-hidden="true"/>{t.slidesPdf}</a>}
+                      {lesson.free.worksheet && <a href={lesson.free.worksheet} download><Download size={16} aria-hidden="true"/>{t.worksheetPdf}</a>}
                     </div></>
                   : src
-                    ? null
+                    ? notesUrl ? <div className="lesson-links"><a href={notesUrl} target="_blank" rel="noopener"><Download size={16} aria-hidden="true"/>{t.lectureNotesPdf}</a></div> : null
                     : <p className="lesson-locked"><Lock size={15} aria-hidden="true"/>{t.includedWithBooking}</p>}
               </div>
             </li>;
