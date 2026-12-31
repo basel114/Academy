@@ -2,6 +2,9 @@ import { notFound, redirect } from "next/navigation";
 import { confirmStudentEmail, isAdmin } from "@/lib/admin";
 import { confirmManualPayment, rejectManualPayment } from "@/lib/manual-payment-actions";
 import { paymentCode, RECEIPT_BUCKET } from "@/lib/payments/transfer";
+import { mailtoLink, studentMessage, whatsappShareLink, type MessageKind } from "@/lib/payments/student-messages";
+import { CopyText } from "@/components/CopyText";
+import { absolute } from "@/lib/site";
 import { adminClient } from "@/lib/supabase/admin";
 import { currentUser } from "@/lib/supabase/server";
 import { getLocale } from "@/lib/i18n";
@@ -11,6 +14,7 @@ export const dynamic = "force-dynamic";
 
 type PaymentRow = { id: string; user_id: string; amount: number; status: string; method: string | null; created_at: string; course: { title: string } | null };
 type ReviewRow = { id: string; user_id: string; amount: number; provider: string; payer_ref: string | null; receipt_path: string | null; receipt_at: string | null; course: { title: string } | null };
+type FollowRow = { id: string; user_id: string; amount: number; provider: string; status: MessageKind; review_note: string | null; created_at: string; course: { title: string; title_ar: string } | null };
 type EnrollmentRow = { id: string; user_id: string; created_at: string; course: { title: string } | null };
 
 export default async function AdminPage() {
@@ -22,13 +26,24 @@ export default async function AdminPage() {
   const admin = adminClient();
   if (!admin) return <section className="wrap section page"><div className="empty"><h1>{t.adminTitle}</h1><p>{t.adminNoKey}</p></div></section>;
 
-  const [users, enrollments, payments, reviews] = await Promise.all([
+  const recent = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
+  const [users, enrollments, payments, reviews, follow] = await Promise.all([
     admin.auth.admin.listUsers({ page: 1, perPage: 200 }),
     admin.from("enrollments").select("id, user_id, created_at, course:courses(title)").order("created_at", { ascending: false }).limit(200).returns<EnrollmentRow[]>(),
     admin.from("payments").select("id, user_id, amount, status, method, created_at, course:courses(title)").order("created_at", { ascending: false }).limit(200).returns<PaymentRow[]>(),
     admin.from("payments").select("id, user_id, amount, provider, payer_ref, receipt_path, receipt_at, course:courses(title)").eq("status", "review").order("receipt_at", { ascending: true }).limit(100).returns<ReviewRow[]>(),
+    // Manual payments to follow up: still open, or confirmed in the last 14 days.
+    admin.from("payments").select("id, user_id, amount, provider, status, review_note, created_at, course:courses(title, title_ar)")
+      .in("provider", ["instapay", "wallet"]).or(`status.in.(pending,review,rejected),and(status.eq.paid,paid_at.gte.${recent})`)
+      .order("created_at", { ascending: false }).limit(100).returns<FollowRow[]>(),
   ]);
-  if (users.error || enrollments.error || payments.error || reviews.error) throw new Error("Admin data unavailable");
+  if (users.error || enrollments.error || payments.error || reviews.error || follow.error) throw new Error("Admin data unavailable");
+  const followIds = [...new Set(follow.data.map(item => item.user_id))];
+  const { data: names } = followIds.length ? await admin.from("profiles").select("id, full_name").in("id", followIds) : { data: [] };
+  const fullNames = new Map((names ?? []).map(item => [item.id as string, (item.full_name as string | null) ?? null]));
+  const plain = new Intl.NumberFormat("en", { maximumFractionDigits: 2 });
+  const moneyEn = new Intl.NumberFormat("en", { style: "currency", currency: "EGP", maximumFractionDigits: 0 });
+  const statusLabel: Record<MessageKind, string> = { pending: t.followPending, review: t.followReview, paid: t.followPaid, rejected: t.followRejected };
   const receiptPaths = reviews.data.flatMap(item => item.receipt_path ? [item.receipt_path] : []);
   // Receipts sit in a private bucket; links last 30 minutes and only admins see them.
   const signed = receiptPaths.length ? await admin.storage.from(RECEIPT_BUCKET).createSignedUrls(receiptPaths, 30 * 60) : null;
@@ -61,6 +76,39 @@ export default async function AdminPage() {
         </tr>;
       })}</tbody>
     </table></div> : <p>{t.adminReviewEmpty}</p>}
+
+    <h2>{t.followTitle} ({follow.data.length})</h2>
+    <p>{t.followHelp}</p>
+    {follow.data.length ? <div className="admin-table admin-review"><table>
+      <thead><tr><th>{t.email}</th><th>{t.courses}</th><th>{t.adminAmount}</th><th>{t.adminStatus}</th><th>{t.adminDate}</th><th>{t.followMessage}</th></tr></thead>
+      <tbody>{follow.data.map(item => {
+        const email = emails.get(item.user_id);
+        const message = studentMessage({
+          kind: item.status,
+          name: fullNames.get(item.user_id) ?? null,
+          courseAr: item.course?.title_ar ?? item.course?.title ?? "",
+          courseEn: item.course?.title ?? "",
+          amountAr: `${plain.format(Number(item.amount))} جنيه`,
+          amountEn: moneyEn.format(Number(item.amount)),
+          method: item.provider === "wallet" ? "wallet" : "instapay",
+          code: paymentCode(item.id),
+          paymentLink: absolute(`/payments/manual/${item.id}`),
+          coursesLink: absolute("/my-courses"),
+          note: item.review_note,
+        });
+        return <tr key={item.id}>
+          <td><bdi>{email ?? "—"}</bdi></td><td>{item.course?.title ?? "—"}</td>
+          <td>{money.format(Number(item.amount))} · {item.provider === "wallet" ? t.methodWallet : t.methodInstapay}</td>
+          <td>{statusLabel[item.status] ?? item.status}</td>
+          <td>{date.format(new Date(item.created_at))}</td>
+          <td><div className="follow-actions">
+            {email && email !== "—" && <a className="button primary" href={mailtoLink(email, message.subject, message.body)}>{t.followEmail}</a>}
+            <a className="button outline" href={whatsappShareLink(message.body)} target="_blank" rel="noopener noreferrer">{t.followWhatsapp}</a>
+            <CopyText text={message.body} label={t.followCopy} done={t.followCopied}/>
+          </div></td>
+        </tr>;
+      })}</tbody>
+    </table></div> : <p>{t.followEmpty}</p>}
 
     <h2>{t.adminStudents} ({users.data.users.length})</h2>
     <div className="admin-table"><table>

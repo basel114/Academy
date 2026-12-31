@@ -286,3 +286,4 @@ input, select { width: 100%; min-height: 46px; border: 1px solid var(--line); bo
   .post-layout:has(.post-toc) { grid-template-columns: 240px minmax(0, 1fr); }
   .post-toc { position: sticky; top: 1rem; }
 }
+.follow-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
