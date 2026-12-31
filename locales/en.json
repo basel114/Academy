@@ -184,5 +184,19 @@
   "relatedPosts": "Read next",
   "writtenBy": "Written by",
   "breadcrumbs": "Breadcrumbs",
-  "readInThisLanguage": "Read this article in English"
+  "readInThisLanguage": "Read this article in English",
+  "receiptReminder": "You started a payment for this course. After you transfer, upload a photo of the transfer so we can unlock your lessons.",
+  "receiptUploadNow": "Upload the receipt",
+  "followTitle": "Messages to students",
+  "followHelp": "A ready message for each InstaPay or wallet payment, in Arabic and English. Open it in your email or WhatsApp, check it, then send it yourself.",
+  "followMessage": "Message",
+  "followEmail": "Email",
+  "followWhatsapp": "WhatsApp",
+  "followCopy": "Copy",
+  "followCopied": "Copied",
+  "followEmpty": "No payments to follow up.",
+  "followPending": "Waiting for receipt",
+  "followReview": "Receipt to check",
+  "followPaid": "Confirmed",
+  "followRejected": "Rejected"
 }

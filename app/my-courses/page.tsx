@@ -21,7 +21,7 @@ export default async function MyCourses() {
     client.from("enrollments").select("id, created_at, status, course:courses(*)")
       .eq("user_id", user.id).order("created_at", { ascending: false }).returns<Enrollment[]>(),
     client.from("payments").select("id, status, course:courses(title, title_ar)")
-      .eq("user_id", user.id).in("provider", ["instapay", "wallet"]).in("status", ["review", "rejected"])
+      .eq("user_id", user.id).in("provider", ["instapay", "wallet"]).in("status", ["pending", "review", "rejected"])
       .order("created_at", { ascending: false }).returns<OpenPayment[]>(),
     // Missing table or any read error just means no progress is shown.
     client.from("lesson_progress").select("course_id, lesson_id, completed_at")
@@ -72,7 +72,7 @@ export default async function MyCourses() {
       </div>
     </article>}
     {!!open?.length && <div className="stack pending-payments"><h2>{t.myPending}</h2>{open.map(item => <p key={item.id} className="feedback">
-      <strong>{item.course ? (ar ? item.course.title_ar : item.course.title) : ""}</strong> · {item.status === "rejected" ? t.manualRejected : t.manualReview} · <Link className="text-link" href={`/payments/manual/${item.id}`}>{t.myPendingOpen}</Link>
+      <strong>{item.course ? (ar ? item.course.title_ar : item.course.title) : ""}</strong> · {item.status === "rejected" ? t.manualRejected : item.status === "pending" ? t.receiptReminder : t.manualReview} · <Link className="text-link" href={`/payments/manual/${item.id}`}>{item.status === "review" ? t.myPendingOpen : t.receiptUploadNow}</Link>
     </p>)}</div>}
     {!items.length ? <div className="empty"><BookOpen size={30} aria-hidden="true"/><h2>{t.empty}</h2><Link className="button primary" href="/courses">{t.browseMy}</Link></div>
       : <div className="stack">{items.map(({ id, course, created_at, status, progress }) => <article className="enrollment" key={id}>

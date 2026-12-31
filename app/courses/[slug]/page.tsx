@@ -47,6 +47,12 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
   // In test mode only admins can check out, so nobody unlocks a paid course with Kashier's public test card.
   const payable = !free && priceEgp > 0 && !!kashier && !!process.env.SUPABASE_SERVICE_ROLE_KEY && (kashier.live || await isAdmin());
   const manual = !free && priceEgp > 0 ? manualMethods() : [];
+  // A started InstaPay / wallet payment: remind the student to upload the receipt (or show it's being checked).
+  const openPayment = !free && !enrollment?.data && client && user && course.id
+    ? (await client.from("payments").select("id, status").eq("user_id", user.id).eq("course_id", course.id)
+        .in("provider", ["instapay", "wallet"]).in("status", ["pending", "review", "rejected"])
+        .order("created_at", { ascending: false }).limit(1).maybeSingle<{ id: string; status: "pending" | "review" | "rejected" }>()).data
+    : null;
   const help = free ? t.demo : payable ? (manual.length ? `${t.payMethods} ${t.payManualAlso}` : t.payMethods) : manual.length ? t.payManualHelp : t.paymentsSoon;
   const finishedRows = enrollment?.data && client && user && course.id
     ? (await client.from("lesson_progress").select("lesson_id").eq("user_id", user.id).eq("course_id", course.id)).data
@@ -107,7 +113,10 @@ export default async function CourseDetails({ params }: { params: Promise<{ slug
           <p className="lesson-more">{t.moreModules}</p>
         </div>}
       </div>
-      <aside className="booking-card"><Cover course={course} priority/><div className="stack booking-body"><strong className="price">{priceEgp > 0 ? formatEgp(priceEgp, locale) : formatPrice(course.price, locale)}</strong><p>{help}</p><Booking slug={slug} enrolled={!!enrollment?.data} locale={locale} mode={free ? "free" : payable ? "pay" : "closed"} manual={manual}/></div></aside>
+      <aside className="booking-card"><Cover course={course} priority/><div className="stack booking-body"><strong className="price">{priceEgp > 0 ? formatEgp(priceEgp, locale) : formatPrice(course.price, locale)}</strong><p>{help}</p>{openPayment && <p className={`feedback ${openPayment.status === "rejected" ? "danger" : ""}`} role="status">
+        {openPayment.status === "pending" ? t.receiptReminder : openPayment.status === "rejected" ? t.manualRejected : t.manualReview}{" "}
+        <Link className="text-link" href={`/payments/manual/${openPayment.id}`}>{openPayment.status === "review" ? t.myPendingOpen : t.receiptUploadNow}</Link>
+      </p>}<Booking slug={slug} enrolled={!!enrollment?.data} locale={locale} mode={free ? "free" : payable ? "pay" : "closed"} manual={manual}/></div></aside>
     </div>
   </section>;
 }

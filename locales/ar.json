@@ -184,5 +184,19 @@
   "relatedPosts": "اقرأ أيضًا",
   "writtenBy": "كتبه",
   "breadcrumbs": "مسار التنقل",
-  "readInThisLanguage": "اقرأ هذا المقال بالعربية"
+  "readInThisLanguage": "اقرأ هذا المقال بالعربية",
+  "receiptReminder": "بدأت تدفع الكورس ده. بعد ما تحوّل، ارفع صورة التحويل علشان نفتحلك الدروس.",
+  "receiptUploadNow": "ارفع الإيصال",
+  "followTitle": "رسائل للطلاب",
+  "followHelp": "رسالة جاهزة لكل دفعة إنستاباي أو محفظة، بالعربي والإنجليزي. افتحها في الإيميل أو واتساب، راجعها، وابعتها بنفسك.",
+  "followMessage": "الرسالة",
+  "followEmail": "إيميل",
+  "followWhatsapp": "واتساب",
+  "followCopy": "انسخ",
+  "followCopied": "اتنسخت",
+  "followEmpty": "مفيش مدفوعات محتاجة متابعة.",
+  "followPending": "مستني الإيصال",
+  "followReview": "الإيصال محتاج مراجعة",
+  "followPaid": "اتأكدت",
+  "followRejected": "اترفضت"
 }
