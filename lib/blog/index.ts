@@ -4,6 +4,7 @@ import chatgptAtWorkEn from "./posts/chatgpt-for-work-guide";
 import promptEngineering from "./posts/prompt-engineering-for-beginners";
 import pythonRoadmap from "./posts/learn-python-from-scratch-30-days";
 import jsVsTs from "./posts/javascript-vs-typescript";
+import pythonAutomation from "./posts/python-task-automation";
 
 export type { BlogCategory, BlogCategoryId, Post } from "./types";
 
@@ -17,7 +18,7 @@ export const blogCategories: BlogCategory[] = [
 ];
 
 // Newest first. A post goes live when its file is listed here and merged.
-const allPosts: Post[] = [jsVsTs, chatgptAtWork, chatgptAtWorkEn, promptEngineering, pythonRoadmap];
+const allPosts: Post[] = [pythonAutomation, jsVsTs, chatgptAtWork, chatgptAtWorkEn, promptEngineering, pythonRoadmap];
 
 export const posts = [...allPosts].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 
